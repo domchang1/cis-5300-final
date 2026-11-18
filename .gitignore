@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+checkpoints/
+predictions/
+*.pyc
+.DS_Store

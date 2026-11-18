@@ -1,0 +1,339 @@
+pair_id	sentence1	sentence2	label	score	language	paws_overlap
+stsbenchmark-56	A man puts three pieces of meat into a pan.	A man is putting meat in a pan.	0	4.0		none
+stsbenchmark-67	A man is sitting and smoking.	A man is smoking a cigarette.	0	4.0		none
+stsbenchmark-96	A woman is slicing some tofu.	A woman is cutting a block of tofu into small cubes.	0	4.0		none
+stsbenchmark-152	A man is riding a horse by a creek.	A man is riding a horse.	0	4.0		none
+stsbenchmark-165	A little boy hits a golf ball.	The little boy swung at the golf ball.	0	4.0		none
+stsbenchmark-172	A woman is dicing some peeled potatoes cut into thick strips.	A woman is chopping a peeled potato into slices.	0	4.0		none
+stsbenchmark-194	A person is scrubbing a zucchini.	A woman is scrubbing a zucchini with a vegetable brush.	0	4.0		none
+stsbenchmark-232	A lady mixed up a meat mixture in bowl.	A woman is stirring meat in a bowl.	0	4.0		none
+stsbenchmark-252	A man sleeps with a baby in his lap.	A man asleep in a chair holding a baby.	0	4.0		none
+stsbenchmark-261	A bicycle is parked by a shop.	A bicycle is parked outside a bookstore.	0	4.0		none
+stsbenchmark-263	Young couple sitting on a black couch.	Young couple sitting on couch.	0	4.0		none
+stsbenchmark-270	A grey cat lying on a wooden table.	A grey cat laying on a dining table.	0	4.0		none
+stsbenchmark-278	Two Indian women with two Indian girls near the water.	Two Indian woman stand with two Indian girls on a beach.	0	4.0		none
+stsbenchmark-304	Several people on motorcycles in a market square.	People on motorbikes in a city street.	0	4.0		none
+stsbenchmark-315	A black and white photo of a man driving a car and someone with a motorcycle.	A black and white photo of a man in a classic car and a man with a classic motorcycle.	0	4.0		none
+stsbenchmark-337	The small dog is wearing a sweater and looking up at the camera.	A small white dog wearing a jacket looks up at the camera.	0	4.0		none
+stsbenchmark-351	A woman riding a brown horse.	A girl riding a brown horse.	0	4.0		none
+stsbenchmark-353	A black dog stands next to materials at a construction site.	A black dog stands in the middle of a construction site.	0	4.0		none
+stsbenchmark-361	A pile of used wooden building materials with a chair on top.	Pile of wooden debris with chair on top.	0	4.0		none
+stsbenchmark-367	Four people rowing down a river.	Four people row a canoe in water.	0	4.0		none
+stsbenchmark-375	Older gentleman looking at red motorcycle.	A man looking at a red motorcycle.	0	4.0		none
+stsbenchmark-380	Crowd of people walking past a giant mushroom.	A group of four people walking past a giant mushroom.	0	4.0		none
+stsbenchmark-403	A small boy is building with some wooden blocks.	A small boy wearing a blue shirt stacks wooden blocks.	0	4.0		none
+stsbenchmark-404	A man and a woman walk with a white dog on a leash.	A man, woman and dog walk down a paved road.	0	4.0		none
+stsbenchmark-405	A young boy wearing a red winter coat is eating and holding up a candy bar.	A young boy wearing a red coat eats a chocolate bar.	0	4.0		none
+stsbenchmark-419	The # 2 greyhound dog is running around a track.	a muzzled greyhound dog is running around a track	0	4.0		none
+stsbenchmark-447	A white dog with light brown markings has a stick in his mouth and his paws in the snow.	A white dog holds a stick in its mouth while it runs through snow.	0	4.0		none
+stsbenchmark-465	A brown dog is running through the field.	a brown dog with his tongue wagging as he runs through a field	0	4.0		none
+stsbenchmark-467	Four girls in swimsuits are playing volleyball at the beach.	Four ladies in swimsuits play sand volleyball on the beach.	0	4.0		none
+stsbenchmark-484	A brown dog runs towards the camera on a dirt trail with mountains in the background.	A brown dog runs toward the camera down a rocky trail through the brush with mountains in the background.	0	4.0		none
+stsbenchmark-490	A light-colored dog runs through the grass.	A dog runs through the grass.	0	4.0		none
+stsbenchmark-491	Child holding an object that is on fire.	A child in pink holds an object that appears to be on fire.	0	4.0		none
+stsbenchmark-522	A boy climbs a forest hill.	A boy is climbing a hill.	0	4.0		none
+stsbenchmark-574	A group of people living in the desert	A group of people in the middle of the desert.	0	4.0		none
+stsbenchmark-638	You have to decide what you want to get out of this.	You have to know what you want to do.	0	4.0		none
+stsbenchmark-639	I have few suggestions for you:	I have two suggestions for you:	0	4.0		none
+stsbenchmark-643	As soon as possible.	Start them as early as possible.	0	4.0		none
+stsbenchmark-646	To give this an answer:	I'll answer this question:	0	4.0		none
+stsbenchmark-647	Unfortunately the answer to your question is we simply do not know.	Sorry, I don't know the answer to your question.	0	4.0		none
+stsbenchmark-648	The rule - When in doubt throw it out!	I always go by the rule "When in doubt, throw it out!	0	4.0		none
+stsbenchmark-649	This is not a good idea.	This sound like a very bad idea.	1	4.0		none
+stsbenchmark-651	It probably depends on the cut of meat.	It depends on the meat and how it's cut.	0	4.0		none
+stsbenchmark-655	Have you tried asking your employees?	Have you tried asking?	0	4.0		none
+stsbenchmark-658	There are two things to consider:	There are two possible causes for this:	0	4.0		none
+stsbenchmark-677	It depends on what you want to do next, and where you want to do it.	In other words, it depends on where you go, when you do there and how.	0	4.0		none
+stsbenchmark-686	I have the same thing.	I have had the same problem.	0	4.0		none
+stsbenchmark-688	My answer to your question is "Probably Not".	I think that the short  answer to your question is: No.	1	4.0		none
+stsbenchmark-689	I don't think it makes any tremendous difference.	I don't think it makes much difference.	1	4.0		none
+stsbenchmark-699	It's not a good idea.	I do not think it's a good idea.	0	4.0		none
+stsbenchmark-700	You are on the right path.	You are right on the mark.	0	4.0		none
+stsbenchmark-702	How should I proceed about this?	So how should I do this?	1	4.0		none
+stsbenchmark-703	Does this page answer your question?	Does this answer your questions?	0	4.0		none
+stsbenchmark-721	I'm going to be very direct here.	I'm going to be blunt, here: You don't.	0	4.0		none
+stsbenchmark-726	It depends entirely on your company and your contract.	I guess it depends on the nature of your contract.	0	4.0		none
+stsbenchmark-748	There are a few things I think you should do.	There are quite a few things you would need to do;	0	4.0		none
+stsbenchmark-759	How do you do that?	How should you do that?	0	4.0		none
+stsbenchmark-760	I was in a similar situation.	I am in a similar situation.	0	4.0		none
+stsbenchmark-764	It depends on what you want to do next, and where you want to do it.	It's up to you what you want to do next.	0	4.0		none
+stsbenchmark-768	Well, I wouldn't put it on my cv.	I wouldn't put this job on my resume.	0	4.0		none
+stsbenchmark-774	I think there isn't a general answer.	I don't think there is an answer for this.	0	4.0		none
+stsbenchmark-797	Work into it slowly.	You work on it slowly.	0	4.0		none
+stsbenchmark-812	It varies by the situation.	This varies by institution.	0	4.0		none
+stsbenchmark-813	I have the same thing.	I have the same problem.	0	4.0		none
+stsbenchmark-814	I have the same thing.	I have the exact same problem.	0	4.0		none
+stsbenchmark-821	You have to decide what you want to get out of this.	You have to find out what works for you.	0	4.0		none
+stsbenchmark-828	It's not a good idea.	No, it's not a good thing.	0	4.0		none
+stsbenchmark-831	You have a problem.	This is a big problem.	0	4.0		none
+stsbenchmark-833	Unfortunately, this question cannot be answered in its full generality.	This cannot be answered in general.	1	4.0		none
+stsbenchmark-835	I think there isn't a general answer.	I don't think there is a single definition.	0	4.0		none
+stsbenchmark-840	My answer to your question is "Probably Not".	The answer to your question is not really.	1	4.0		none
+stsbenchmark-842	I had the same problem as you.	I had the same issue.	1	4.0		none
+stsbenchmark-843	Hope this is what you are looking for.	Is this the kind of thing you're looking for ?	1	4.0		none
+stsbenchmark-846	There are a few things you can do: 	There are a few things you need to consider:	0	4.0		none
+stsbenchmark-850	It depends on what you want to do next, and where you want to do it.	It depends on what and where you are going to do.	0	4.0		none
+stsbenchmark-857	In the US, it will depend on the school.	This will depend on the university.	0	4.0		none
+stsbenchmark-859	There are a few things I think you should do.	There are a few minimally-effective things you can do at the personal level.	0	4.0		none
+stsbenchmark-869	I've had this same problem.	I had this problem before.	1	4.0		none
+stsbenchmark-873	Not a direct answer to the question, but something to consider.	Not a real answer to your question, but maybe it helps.	1	4.0		none
+stsbenchmark-883	Claudette, the first hurricane of the Atlantic storm season, hit the mid-Texas coast July 15 with 85-mph wind.	Claudette, the first hurricane of the Atlantic storm season, hit the mid-Texas coast July 15, classified as a Category 1 hurricane with maximum sustained winds of 85 mph.	0	4.0		none
+stsbenchmark-887	The AFL-CIO is waiting until October to decide if it will endorse a candidate.	The AFL-CIO announced Wednesday that it will decide in October whether to endorse a candidate before the primaries.	0	4.0		none
+stsbenchmark-903	The civilian unemployment rate improved marginally last month -- slipping to 6.1 percent -- even as companies slashed payrolls by 93,000.	The civilian unemployment rate improved marginally last month _ sliding down to 6.1 percent _ as companies slashed payrolls by 93,000 amid continuing mixed signals about the nation's economic health.	0	4.0		none
+stsbenchmark-907	Shares of Mandalay closed down eight cents to $29.42, before the earnings were announced.	Shares of Mandalay closed down 8 cents at $29.42 Thursday.	0	4.0		none
+stsbenchmark-941	Under Mexican law, bounty hunting is considered a form of kidnapping.	Bounty hunting is illegal in Mexico, and the bounty hunter was charged with kidnapping.	0	4.0		none
+stsbenchmark-956	The injured were taken to hospitals in Jefferson City and Columbia, a college town about 30 miles to the north.	The injured were taken to hospitals in Jefferson City and Columbia, about 48km north; their conditions were not immediately available.	0	4.0		none
+stsbenchmark-962	Frank Quattrone, the former Credit Suisse First Boston technology investment-banking guru, reportedly pleaded not guilty Tuesday to charges of obstruction of justice and witness tampering.	NEW YORK -(Dow Jones)- Former star investment banker Frank Quattrone pleaded not guilty Tuesday to criminal charges of obstruction of justice and witness tampering.	0	4.0		none
+stsbenchmark-1019	It later emerged that he had broken his right thigh and bones in his right wrist and elbow.	Tour doctors later confirmed that he had broken his right leg near the hip and also sustained wrist and elbow fractures.	0	4.0		none
+stsbenchmark-1025	Klarman was arrested by FBI agents in the Hamptons, an exclusive summer resort enclave east of New York City.	Klarman was arrested by FBI agents Monday morning at his home in New York.	0	4.0		none
+stsbenchmark-1037	Bashir felt he was being tried by opinion not on the facts, Mahendradatta told Reuters.	Bashir also felt he was being tried by opinion rather than facts of law, he added.	0	4.0		none
+stsbenchmark-1058	Those conversations had not taken place as of Tuesday night, according to an Oracle spokeswoman.	Those talks have not taken place, according to an Oracle spokeswoman.	0	4.0		none
+stsbenchmark-1069	"Tomorrow at the Mission Inn, I have the opportunity to congratulate the governor-elect of the great state of California.	"I have the opportunity to congratulate the governor-elect of the great state of California, and I'm looking forward to it."	0	4.0		none
+stsbenchmark-1081	He was referring to John S. Reed, the former Citicorp chief executive who became interim chairman and chief executive of the exchange last Sunday .	Next week, John S. Reed, the former Citicorp chief executive who Sunday became interim chairman and chief executive of the exchange, will take up his position.	0	4.0		none
+stsbenchmark-1102	The driver of the truck escaped and is now being sought by the police, Supoyo said.	But police say the driver of the truck has not been found and is wanted for questioning.	0	4.0		none
+stsbenchmark-1104	Geraldine Andrews, the pastor's daughter-in-law, said Robinson recently took her daughter out of a mental health facility.	Geraldine Andrews, Reynolds' daughter-in-law and a friend of Wilson's family, said Robinson had recently taken Wilson out of a mental health facility.	0	4.0		none
+stsbenchmark-1113	So in his State of the Union address in January, Bush declared that the British government "has learned that Saddam Hussein recently sought significant quantities of uranium from Africa."	In his Jan. 28 State of the Union message, Bush said, "The British government has learned that Saddam Hussein recently sought significant quantities of uranium from Africa."	0	4.0		none
+stsbenchmark-1114	The other 24 members are split between representatives of the securities industry and so-called "public" board members.	Of the 24 directors who are not exchange executives, half are representatives of the securities industry and half are designated public members.	0	4.0		none
+stsbenchmark-1139	Schiphol airport partly evacuated after bomb threat	Schiphol airport evacuated due to bomb threat	0	4.0		none
+stsbenchmark-1160	Sunderland 2-2 Bolton: Davies double gets Trotters a point but they stay in bottom three	Sunderland 2-2 Bolton: Davies in at the double	0	4.0		none
+stsbenchmark-1164	Trade newspaper Variety up for sale	Hollywood trade publication Variety put up for sale	0	4.0		none
+stsbenchmark-1191	Syrian forces overrun rebel stronghold	Syria army takes northern rebel stronghold	0	4.0		none
+stsbenchmark-1196	Libya postpones assembly election to July 7	Libya postpones landmark election to July 7	0	4.0		none
+stsbenchmark-1226	Defiant Mugabe sworn in for seventh term blasts 'vile' West	Mugabe sworn in for another term	0	4.0		none
+stsbenchmark-1228	Iran, six global powers sign landmark nuclear deal	Iran, world powers agree nuclear deal	0	4.0		none
+stsbenchmark-1285	Powerful quake strikes off eastern Indonesia	6.6-mag quake strikes off eastern Indonesia	0	4.0		none
+stsbenchmark-1335	UK's Ex-Premier Margaret Thatcher Dies At 87	Former British PM Margaret Thatcher dies	0	4.0		none
+stsbenchmark-1354	Twitter reports blocking in Venezuela	Twitter says images blocked in Venezuela	0	4.0		none
+stsbenchmark-1358	More than 100 injured in Texas plant blast	Hundreds believed injured in Texas fertiliser plant blast	0	4.0		none
+stsbenchmark-1361	South Korean soldier reportedly flees after killing 5 comrades at border with North Korea	South Korean Soldier Kills Comrades And Flees	0	4.0		none
+stsbenchmark-3	A man is cutting up a cucumber.	A man is slicing a cucumber.	0	4.2		none
+stsbenchmark-22	Two zebras play in an open field.	Two zebras are playing in a field.	0	4.2		none
+stsbenchmark-143	A polar bear is running towards a group of walruses.	A polar bear is chasing a group of walruses.	0	4.2		none
+stsbenchmark-190	A man pours rice into a pot.	A man is putting rice in a bowling pot.	0	4.2		none
+stsbenchmark-217	A cat gets stuck on a moving ceiling fan.	A cat is swinging on a fan.	0	4.2		none
+stsbenchmark-274	Green and white bird perched on tree branch.	Bird with a green head and white chest perched on a tree branch.	0	4.2		none
+stsbenchmark-283	a small bird sitting on a branch in winter.	A small bird perched on an icy branch.	0	4.2		none
+stsbenchmark-285	A brown duck and white duck stand on the grass.	Brown and white ducks walking on green grass.	0	4.2		none
+stsbenchmark-293	A train is at a train station.	The train sits at the train station.	1	4.2		none
+stsbenchmark-306	Group of people posing with two men dressed as Elvis.	A group of people standing with two other people dressed as Elvis.	0	4.2		none
+stsbenchmark-308	Man in yellow canoe paddling through water.	Man paddling a yellow canoe towards a the shore.	0	4.2		none
+stsbenchmark-348	An elderly man works on his laptop at home.	Older gentleman sitting on couch with laptop.	0	4.2		none
+stsbenchmark-359	A gray cat laying on a brown table.	A grey cat lying on a wooden table.	0	4.2		none
+stsbenchmark-417	Three children playing on a floor with toys.	Three children sitting in floor playing with several toys.	0	4.2		none
+stsbenchmark-444	Two dogs are running through the grass near a house and trees.	Two dogs are running through a green yard	0	4.2		none
+stsbenchmark-544	Two women give a demonstration at a Renaissance Fair.	Two people are doing a demonstration at a renaissance fair.	0	4.2		none
+stsbenchmark-599	A group of people are sitting at at a beach on towels watching the Blue Angels.	A group of people are sitting at a beach watching the Blue Angels.	0	4.2		none
+stsbenchmark-619	A kid sits on a soccer ball outside.	A kid sitting on a soccer ball at the park.	0	4.2		none
+stsbenchmark-886	But Odette is the first to form over the Caribbean Sea in December, the Center said.	It is the first named storm to develop in the Caribbean in December.	0	4.2		none
+stsbenchmark-901	The next court session will be when the three-judge tribunal announces its verdict in mid-February.	The court's three-judge tribunal was expected to give its verdict next February.	0	4.2		none
+stsbenchmark-952	But in the first 30 seconds after Young entered the ring, the family knew it was an uneven match, Meyers said.	But in the first 30 seconds of the bout, family members knew it was an uneven match, Jodie Meyers, Stacy Young's sister, said.	0	4.2		none
+stsbenchmark-1006	Authorities said the scientist properly quarantined himself at home after he developed SARS symptoms Dec. 10.	The scientist also quarantined himself at home as soon as he developed SARS symptoms, officials said.	0	4.2		none
+stsbenchmark-1021	Some 95 million Americans -- half of all households -- invest in mutual funds.	About half of all U.S. households have money in mutual funds.	0	4.2		none
+stsbenchmark-1147	Iraq searches Syria bound Iran plane: officials	Iraq searches Syrian-bound Iranian plane	0	4.2		none
+stsbenchmark-1197	London 2012 Olympics Opening Ceremony 'to feature a green and pleasant land'	London 2012 Olympics: Opening Ceremony to be a 'green and pleasant land', says Danny Boyle	0	4.2		none
+stsbenchmark-1207	Vehicles ablaze in collapsed Japan tunnel	Vehicles 'left burning' as smoke emits from Japan tunnel	0	4.2		none
+stsbenchmark-1212	Chinese general's son gets 10 years jail for rape	Chinese general’s son gets 10 years’ jail for gang-rape	0	4.2		none
+stsbenchmark-1233	Dhawan smashes India to big win over South Africa	Dhawan ton sets up India Trophy win over South Africa	0	4.2		none
+stsbenchmark-1258	Internet, phone service restored in Syrian capital	Internet service resumes in Syria	0	4.2		none
+stsbenchmark-1265	Gunmen kidnap airline pilots in Lebanon	Gunmen kidnap 2 Turkish Airlines pilots in Lebanon	0	4.2		none
+stsbenchmark-1266	Kurdish rebels to withdraw from Turkey in March: report	Kurdish rebels to withdraw from Turkey	0	4.2		none
+stsbenchmark-1310	Greece suspends state broadcaster	Greece to close state broadcaster to save money	0	4.2		none
+stsbenchmark-1016	According to SunnComm's Peter Jacobs, "MediaMax performs exactly as 'advertised' to the companies who purchased it.	"MediaMax performs EXACTLY as "advertised" to the companies who purchased it," Jacobs said in the statement.	0	4.222		none
+stsbenchmark-33	A cat is eating some corn.	A cat is eating corn on the cob.	0	4.25		none
+stsbenchmark-129	A person wipes butter on a tray.	A person is buttering a tray.	1	4.25		none
+stsbenchmark-918	On the cell's surface, the foreign components are recognised by other cells that then realise it is infected and kill it.	The foreign bits are recognized by other cells that realize it is infected and kill it.	0	4.25		none
+stsbenchmark-924	Hormone replacement therapy that combines estrogen and progestin doubles a woman's risk of breast cancer, a British study of more than a million women has found.	A major British study has added to the evidence that hormone replacement therapy increases the risk of breast cancer, especially when women receive a combination of estrogen and progestin.	0	4.25		none
+stsbenchmark-966	The agency will "consider as timely any tax returns or payments due" Aug. 15 if they are submitted by Aug. 22.	The agency said it would consider as timely any tax returns or payments due from Friday through Aug. 22 if they are completed by Aug. 22.	0	4.25		none
+stsbenchmark-1103	"In so many different ways, the artistry of black musicians has conveyed the experience of black Americans throughout our history," Bush said.	Surrounded by singers from Harlem, Bush said: ''The artistry of black musicians has conveyed the experience of black Americans throughout our history.	0	4.25		none
+stsbenchmark-13	A man is slicing open a fish.	A man is cutting up a fish.	0	4.4		none
+stsbenchmark-16	A baby panda goes down a slide.	A panda slides down a slide.	0	4.4		none
+stsbenchmark-23	A man is cutting a potato.	A man is slicing some potato.	1	4.4		none
+stsbenchmark-48	A boy studies a calendar.	A boy is looking at a calendar.	1	4.4		none
+stsbenchmark-113	A cheetah is running behind its prey.	A cheetah chases prey on across a field.	0	4.4		none
+stsbenchmark-251	A moped in front of steps of ruins.	A moped in front of ruins.	0	4.4		none
+stsbenchmark-273	a close up head of an ostrich.	A close up of an ostrich face.	0	4.4		none
+stsbenchmark-300	A red and white bus drives down an England street.	A red and white England bus drives down the street.	0	4.4		none
+stsbenchmark-360	Motorcycle parked next to a car outside.	A motorcycle parked next to a car.	0	4.4		none
+stsbenchmark-369	Two men talking in front of a plane.	Two men talking in front of a small plane.	0	4.4		none
+stsbenchmark-410	Boy and white dog running in grassy field	A boy and a dog running on grass	0	4.4		none
+stsbenchmark-457	Boy lies on stomach in grass.	Small boy lying on his stomach on the grass.	0	4.4		none
+stsbenchmark-471	A yellow car speeds along a snowy field.	A yellow car drives quickly in the snow.	0	4.4		none
+stsbenchmark-548	A girl is talking to her dad on a cellphone.	a girl is talking on her phone.	0	4.4		none
+stsbenchmark-549	One person wields an umbrella.	One person is holding an umbrella.	0	4.4		none
+stsbenchmark-602	A line of scooters are parking in the middle of a street.	A line of motor bikes are parked in the middle of a street.	0	4.4		none
+stsbenchmark-947	Second comes HP (27 percent with $2.9 billion, up just 0.4 percent).	HP fell to second place with server sales growing 0.4 percent to $2.9 billion.	0	4.4		none
+stsbenchmark-1034	Sources within the racing industry have told the Daily Bulletin that Fontana will get a second NASCAR race on Labor Day weekend starting next season.	Sources in the racing industry said Fontana will get a second NASCAR race on Labor Day weekend starting next season.	0	4.4		none
+stsbenchmark-1056	Now, with the agency's last three shuttles grounded in the wake of the Columbia disaster, that wait could be even longer.	With the remaining three shuttles grounded in the wake of the Columbia accident, the rookies will have to wait even longer.	0	4.4		none
+stsbenchmark-1153	Not 'hiding the ball' on Russia: Obama	Obama says he's not 'hiding the ball' on Russia	0	4.4		none
+stsbenchmark-1163	Apple buying security firm AuthenTec for $356 million	News Summary: Apple buying AuthenTec for $356M	0	4.4		none
+stsbenchmark-1176	Some Syria violence amounts to civil war-Red Cross	Some Syria violence qualifies as civil war -Red Cross	1	4.4		none
+stsbenchmark-1185	Not a good beginning: Hollande's plane hit by lightning en route to Berlin	French President Francois Hollande's plane hit by lightning en route to Berlin	0	4.4		none
+stsbenchmark-1203	Pussy Riot member Alyokhina released from jail in Russia	Pussy Riot member Maria Alyokhina freed from jail	0	4.4		none
+stsbenchmark-1245	Ankeet Chavan granted conditional bail for marriage	Ankeet Chavan granted bail to get married	0	4.4		none
+stsbenchmark-1249	25 bodies found at raided Algerian gas plant	25 more bodies found at Algerian gas plant	0	4.4		none
+stsbenchmark-1296	Woman remanded over child's death A woman has been remanded in custody charged with murder after an eight-year-old girl was found dead in a block of flats.	Mother held over daughter's death A mother has been remanded in custody charged with murder after her eight-year-old daughter was found dead in a block of flats.	0	4.4		none
+stsbenchmark-1315	Neymar powers Brazil into last 16	Neymar powers Brazil into World Cup last 16	0	4.4		none
+stsbenchmark-1340	Strong new quake hits shattered Pak region	6.8 quake in shattered Pakistan region	0	4.4		none
+stsbenchmark-1347	France warns of extremists benefiting from Egypt violence	France fears extremists will benefit from Egypt violence	1	4.4		none
+stsbenchmark-97	Someone typed on a keyboard.	Someone is typing.	0	4.5		none
+stsbenchmark-142	A woman is climbing a cliff.	A woman is climbing a rock face.	0	4.5		none
+stsbenchmark-1038	Schofield got Toepfer to admit on cross-examination that she ignored many of O'Donnell's suggestions and projects.	But under cross-examination by O'Donnell's attorney, Lorna Schofield, Toepfer conceded she had ignored many of O'Donnell's suggestions and projects.	0	4.5		none
+stsbenchmark-1080	Shares of Corixa fell 12 cents to $6.88 on the Nasdaq stock market.	Corixa's stock barely flinched on the news, dipping 12 cents to close at $6.88.	0	4.5		none
+stsbenchmark-1173	Coroner: Whitney Houston died in bathtub	Coroner confirms Whitney Houston found in bathtub	0	4.5		none
+stsbenchmark-1189	'Arrest warrant' for Maldives ex-president	Maldives court issues arrest warrant for former president	0	4.5		none
+stsbenchmark-164	The man is eating.	A man is eating food.	1	4.6		none
+stsbenchmark-168	A person is slicing onions.	Someone is slicing an onion.	0	4.6		none
+stsbenchmark-260	Two dogs and one cat sitting on couch.	Two dogs and a cat resting on a couch.	1	4.6		none
+stsbenchmark-327	Three goats are being rounded up by a dog.	Three goats are chased by a dog.	0	4.6		none
+stsbenchmark-331	A blue bird standing on a lawn.	Blue bird standing on green grass.	0	4.6		none
+stsbenchmark-371	The train sits at the train station.	A train parked at a train station.	0	4.6		none
+stsbenchmark-418	The two dogs are playing in the yard.	Two dogs are playing on the grass.	0	4.6		none
+stsbenchmark-420	four children are playing on a trampoline.	Four kids are jumping on a trampoline.	0	4.6		none
+stsbenchmark-422	A black dog running into the water.	A black dog running through water.	0	4.6		none
+stsbenchmark-429	A man and a dog on rocks on a beach.	A man and dog on a rocky seashore.	0	4.6		none
+stsbenchmark-437	Two brown dogs runs through the water.	Two brown dogs running through water.	1	4.6		none
+stsbenchmark-439	A man climbing a rock-face.	A man is climbing a rock wall.	1	4.6		none
+stsbenchmark-480	Two black dogs are playing on the grass.	Two black dogs are playing in a grassy plain.	0	4.6		none
+stsbenchmark-482	A man in a black suit is surfing along a crashing wave.	A surfer wearing a black wet suit is riding a a white wave in the ocean.	0	4.6		none
+stsbenchmark-505	A young person  deep in thought.	A young man deep in thought.	0	4.6		none
+stsbenchmark-922	One witness told Anatolian he saw the plane on fire while it was still in the air.	One witness told the Anatolian news agency he saw the plane on fire in mid-air.	0	4.6		none
+stsbenchmark-932	There are a total of 659 women enrolled at the academy, the report said.	There were 659 women enrolled at the academy at the time of the survey.	1	4.6		none
+stsbenchmark-981	"The discovery that the MAP bug is present in the vast majority of Crohn's sufferers means it is almost certainly causing the intestinal inflammation," it said in a statement.	The researchers say that the fact the MAP bug is present in the vast majority of Crohns sufferers means it is almost certainly causing the intestinal inflammation.	1	4.6		none
+stsbenchmark-1063	On health care, the NDP says there will be no privatization and no health-care premiums.	The New Democrats also renewed their commitment to no health-care privatization and no premiums.	1	4.6		none
+stsbenchmark-1171	Denver shooting: Police to detonate devices in suspect's home	Police to detonate devices in Colorado shooting suspect's home	0	4.6		none
+stsbenchmark-1227	Nelson Mandela in Hospital for Tests	South Africa: Mandela in hospital for tests	0	4.6		none
+stsbenchmark-1255	New Zealand set to legalise gay marriage	New Zealand votes to legalise same-sex marriage	0	4.6		none
+stsbenchmark-1257	Nobel Prize winning author Doris Lessing dies	Nobel laureate Doris Lessing dies at 94	0	4.6		none
+stsbenchmark-1299	Georgian PM's ally to become president - exit poll	Ally of Georgia's billionaire PM to be president -exit polls	0	4.6		none
+stsbenchmark-1330	Two French journalists killed after Mali kidnapping	Two French journalists abducted, killed in Northern Mali	0	4.6		none
+stsbenchmark-1341	Floods in central Europe continue to create havoc	Europe floods continue to create havoc	0	4.6		none
+stsbenchmark-1070	"I expect Japan to keep conducting intervention, but the volume is likely to fall sharply," said Junya Tanase, forex strategist at JP Morgan Chase.	Junya Tanase, forex strategist at JP Morgan Chase, said "I expect Japan to keep conducting intervention, but the volume is likely to fall sharply."	1	4.733		none
+stsbenchmark-71	A man is playing the guitar and singing.	A man sings with a guitar.	1	4.75		none
+stsbenchmark-95	The lady peeled the potatoe.	A woman is peeling a potato.	0	4.75		none
+stsbenchmark-904	Moffitt said the results need to be replicated in another study before testing of individuals for presence of the long or short versions of the gene will be pursued.	Professor Moffitt said the results needed to be replicated before pursuing testing of individuals for the presence of the long or short versions of the gene.	0	4.75		none
+stsbenchmark-915	Wal-Mart, Kohl's Corp., Family Dollar Stores Inc., and Big Lots Inc. were among the merchants posting May sales that fell below Wall Street's modest expectations.	Wal- Mart, Kohl's Corp., Family Dollar Stores Inc., and Big Lots Inc. posted May sales that fell below Wall Street's modest expectations.	1	4.75		none
+stsbenchmark-1118	"The economy, nonetheless, has yet to exhibit sustainable growth.	But the economy hasn't shown signs of sustainable growth.	1	4.75		none
+stsbenchmark-31	A young woman is putting stickers all over her face.	A woman is applying stickers to her face.	0	4.8		none
+stsbenchmark-135	A boy is playing a key-board.	A little boy is playing a keyboard.	0	4.8		none
+stsbenchmark-290	Blue and red plane in mid-air flight.	a blue and red airplane while in flight.	1	4.8		none
+stsbenchmark-303	A group of horses grazing in a field.	Group of horses grazing in grassy field.	0	4.8		none
+stsbenchmark-342	Group of people sitting around a restaurant dining table.	A group of people sitting at a restaurant table.	1	4.8		none
+stsbenchmark-386	Three people sit at a picnic table outside of a building painted like a union jack.	Three people sit at an outdoor table in front of a building painted like the Union Jack.	1	4.8		none
+stsbenchmark-390	A bird flies across the water.	A bird flies above the water.	1	4.8		none
+stsbenchmark-397	The dog is running through a field.	A dog runs through a field.	0	4.8		none
+stsbenchmark-413	One white boy and one black boy stand with arms around each other.	Two young boys, one white and one black, are standing with their arms around each other.	1	4.8		none
+stsbenchmark-454	The surfer does a flip off of a wave.	A surfer does a flip on a wave.	0	4.8		none
+stsbenchmark-468	A blonde haired toddler swinging on a tire swing.	A blonde haired child is swinging on a tire swing.	0	4.8		none
+stsbenchmark-473	One boy is pushing another boy on a swing.	A boy is pushing another boy on the swings.	1	4.8		none
+stsbenchmark-587	A man is laughing with a woman	A man and a woman laughing.	1	4.8		none
+stsbenchmark-940	Contrary to what PeopleSoft management would have you believe, Oracle intends to fully support PeopleSoft customers and products for many years to come."	Ellison said that contrary to the contentions of PeopleSoft management, Oracle intends to "fully support PeopleSoft customers and products" for many years to come.	0	4.8		none
+stsbenchmark-977	Special police detained Khodorkovsky early on Saturday in the Siberian city of Novosibirsk, where his plane had made a refuelling stop.	Police detained Khodorkovsky early on Saturday when his jet made a refueling stop in the Siberian city of Novosibirsk.	0	4.8		none
+stsbenchmark-1031	It will take time to oust die-hard remnants of Saddam Hussein's deposed regime in Iraq, Defense Secretary Donald H. Rumsfeld said Tuesday.	Defense Secretary Donald H. Rumsfeld said Tuesday it will take time to locate die-hard remnants of Saddam Hussein's deposed regime in Iraq.	1	4.8		none
+stsbenchmark-1111	The research firm earlier had forecast an increase of 4.9 percent.	The firm had predicted earlier this year a 4.9 percent increase.	0	4.8		none
+stsbenchmark-1132	Gazans fire 2 rockets into Israel; no injuries	2 Gaza rockets hit Israel; no injuries	1	4.8		none
+stsbenchmark-1154	England captain Andrew Strauss retires from professional cricket	England captain Strauss retires from cricket	1	4.8		none
+stsbenchmark-1186	Afghan Parliament Votes to Oust Key Ministers	Afghan parliament votes to remove key ministers	1	4.8		none
+stsbenchmark-1279	Canada approves oil pipeline to the Pacific Coast	Canadian government approves controversial oil pipeline to Pacific	0	4.8		none
+stsbenchmark-1316	Ukraine to implement unilateral ceasefire	Ukraine offers unilateral ceasefire	0	4.8		none
+stsbenchmark-1322	Croatia begins countdown to historic EU entry	Croatia countdowns to joining EU	0	4.8		none
+stsbenchmark-1325	Rogers, Videotron extend reach with network-sharing deal	Rogers, Videotron reach network-sharing, spectrum deal	0	4.8		none
+stsbenchmark-1336	Polar bear DNA 'may help fight obesity'	Polar bear study may boost fight against obesity	0	4.8		none
+stsbenchmark-1337	'Fast &amp; Furious' star Paul Walker dies in car crash	Paul Walker dead: Fast and Furious star, 40, killed in car crash	0	4.8		none
+stsbenchmark-1346	Tokyo to host 2020 Games	Tokyo wins race to host 2020 Olympic Games	0	4.8		none
+stsbenchmark-2	One woman is measuring another woman's ankle.	A woman measures another woman's ankle.	1	5.0		none
+stsbenchmark-11	A man is cutting an onion.	A man cuts an onion.	1	5.0		none
+stsbenchmark-38	A woman is dancing in the rain.	A woman dances in the rain out side.	0	5.0		none
+stsbenchmark-60	The man is kissing and hugging the woman.	A man is hugging and kissing a woman.	0	5.0		none
+stsbenchmark-87	A man is doing trick with play cards.	A man is performing a card trick.	1	5.0		none
+stsbenchmark-125	A woman and man are dancing in the rain.	A man and woman are dancing in rain.	1	5.0		none
+stsbenchmark-128	Two men are fistfighting in a ring.	Two men fistfight in a ring.	1	5.0		none
+stsbenchmark-133	A woman is stabbing a potato with a fork.	A woman is puncturing a potato with a fork.	0	5.0		none
+stsbenchmark-136	A woman plays the flute.	A woman is playing the flute.	1	5.0		none
+stsbenchmark-139	A group of people are sweeping water out of a house.	People are sweeping water out of a house.	1	5.0		none
+stsbenchmark-140	A man plays a guitar.	A man is playing a guitar.	1	5.0		none
+stsbenchmark-158	A man is playing a musical keyboard.	A man is playing a keyboard piano.	1	5.0		none
+stsbenchmark-160	A man plays a trumpet.	A man is playing the trumpet.	1	5.0		none
+stsbenchmark-269	Two green and white trains sitting on the tracks.	Two green and white trains are sitting on the train track.	1	5.0		none
+stsbenchmark-275	A man in a top hat rides a white horse.	A man with a top hat riding a white horse.	1	5.0		none
+stsbenchmark-330	Train in a station.	a train in a station.	1	5.0		none
+stsbenchmark-341	A green car parked at a saloon.	A green car parked outside the saloon.	1	5.0		none
+stsbenchmark-364	A Philips flat-screen TV is shown with its two remote controls.	A Phillips flat screen TV with two remote controls.	1	5.0		none
+stsbenchmark-411	Two boys playing a game of flag football.	Two boys are playing flag football.	1	5.0		none
+stsbenchmark-427	a dog jumps into the water.	A dog is jumping into the water.	1	5.0		none
+stsbenchmark-431	Two dogs are running in the field.	Two dogs running in a field.	1	5.0		none
+stsbenchmark-489	A man running on a track.	a man running track	1	5.0		none
+stsbenchmark-497	A man steers a blue boat past brightly colored houses.	a man driving a blue boat passes by some colorful houses.	1	5.0		none
+stsbenchmark-499	A deer jumps a fence.	A deer is jumping over a fence.	1	5.0		none
+stsbenchmark-545	Some guy sitting on a couch watching television.	A guy is sitting on the couch watching TV	1	5.0		none
+stsbenchmark-558	There is a cook preparing food.	A cook is making food.	1	5.0		none
+stsbenchmark-566	People gathered in a room.	People gathered together in a room.	1	5.0		none
+stsbenchmark-576	people getting their dirty clothes cleaned	People are getting their clothes cleaned.	1	5.0		none
+stsbenchmark-610	the people are running a marathon	People are running a marathon	1	5.0		none
+stsbenchmark-623	A brown dog is jumping.	A brown dog is jumping	1	5.0		none
+stsbenchmark-631	You do not need to worry.	You don't have to worry.	1	5.0		none
+stsbenchmark-636	You can do it, too.	Yes, you can do it.	0	5.0		none
+stsbenchmark-645	The answer to both questions is: Yes.	The answer to both of your questions is yes.	0	5.0		none
+stsbenchmark-656	You guys are making this all WAAAAAY too complicated.	You are making this too complicated.	1	5.0		none
+stsbenchmark-664	It's not a good idea.	It is not a good idea.	1	5.0		none
+stsbenchmark-668	Take a look at these:	Take a look at this: 	0	5.0		none
+stsbenchmark-671	This is not a good idea.	But it is not a good idea.	0	5.0		none
+stsbenchmark-673	I was in a similar situation.	I had a similar situation.	1	5.0		none
+stsbenchmark-674	I've had this same problem.	I had this same problem.	1	5.0		none
+stsbenchmark-692	You answered your own question.	You have answered your own question.	1	5.0		none
+stsbenchmark-710	I don't see why there should be any problem with this whatsoever.	I don't see why that should be a problem.	1	5.0		none
+stsbenchmark-719	It makes absolutely NO difference.	No, it makes no difference.	1	5.0		none
+stsbenchmark-720	I think it's fine to ask this question.	I think it is okay to ask the question.	1	5.0		none
+stsbenchmark-724	There's not a lot you can do about that.	I'm afraid there's not really a lot you can do.	1	5.0		none
+stsbenchmark-727	You answered your own question.	You've answered your own question already.	1	5.0		none
+stsbenchmark-737	Can you do this?	Can you do it?	1	5.0		none
+stsbenchmark-740	How do you do that?	How to do that?	1	5.0		none
+stsbenchmark-745	It's also a matter of taste.	It's definitely just a matter of preference.	0	5.0		none
+stsbenchmark-755	I don't see why there should be any problem with this whatsoever.	I don't see why this could be a problem.	1	5.0		none
+stsbenchmark-756	There's not a lot you can do about that.	I really do not think there is much you can do about that.	1	5.0		none
+stsbenchmark-757	You got it right.	Yes you got it.	1	5.0		none
+stsbenchmark-765	There are two things to consider:	A couple things to consider:	0	5.0		none
+stsbenchmark-773	Can you do this?	So, CAN you do this?	0	5.0		none
+stsbenchmark-775	There are a few things you can do: 	There are a couple things you can try.	1	5.0		none
+stsbenchmark-782	You got it right.	You've got it right.	1	5.0		none
+stsbenchmark-783	You answered your own question.	You pretty much answered your own question.	1	5.0		none
+stsbenchmark-788	You are on the right path.	You're on the right path.	1	5.0		none
+stsbenchmark-805	What are your goals?	What are you goals?	1	5.0		none
+stsbenchmark-808	A few more point to think about:	A few things to think about:	1	5.0		none
+stsbenchmark-810	I'm afraid we are out of luck in this one.	I think this is one of those things where you are just out of luck.	0	5.0		none
+stsbenchmark-818	It's also a matter of taste.	It's mostly a matter of taste.	0	5.0		none
+stsbenchmark-823	I had the same problem as you.	I have just had the same problem.	0	5.0		none
+stsbenchmark-829	I'm thinking it's a bad idea. 	I think it's a bad idea.	1	5.0		none
+stsbenchmark-836	It's not a good idea.	Not a good idea.	1	5.0		none
+stsbenchmark-839	I had the same problem as you.	I have exactly the same problem.	0	5.0		none
+stsbenchmark-844	There are two things to consider:	I think there are two important things to consider:	0	5.0		none
+stsbenchmark-845	It's pretty much up to you.	It is up to you.	1	5.0		none
+stsbenchmark-852	There are three options:	There are only three options:	0	5.0		none
+stsbenchmark-853	So think it in this way.	Think of it this way.	1	5.0		none
+stsbenchmark-854	Maybe this could work for you.	Maybe this can work for you.	1	5.0		none
+stsbenchmark-861	This is not a good idea.	Not a good idea.	1	5.0		none
+stsbenchmark-862	I realized there is already an accepted answer but I figure I would add my 2 cents.	I know this is an old question but I feel I should add my 2 cents.	0	5.0		none
+stsbenchmark-870	You may have to experiment and find what you like.	You have to find out what works for you.	0	5.0		none
+stsbenchmark-875	I agree with the other comments.	I agree with the previous comments.	1	5.0		none
+stsbenchmark-877	It rather depends on which country you're in.	That depends on which country you are in.	1	5.0		none
+stsbenchmark-878	This is a terrible idea.	This is a bad idea.	0	5.0		none
+stsbenchmark-1012	The device plays Internet radio streams and comes with a 30-day trial of RealNetworks' Rhapsody music service.	The product also streams Internet radio and comes with a 30-day free trial for RealNetworks' Rhapsody digital music subscription service.	0	5.0		none
+stsbenchmark-1018	The Bush administration blames Hussein loyalists and foreign Muslim militants who have entered Iraq to fight U.S. troops for the wave of bombings and guerrilla attacks.	The Bush administration blames the wave of bombings and guerrilla attacks on Saddam loyalists and foreign Muslim militants who have entered Iraq to fight U.S. troops.	1	5.0		none
+stsbenchmark-1039	In that case, the court held that Cincinnati had violated the First Amendment in banning only the advertising pamphlets in the interest of aesthetics.	In that case, the court held that the city of Cincinnati had violated the First Amendment in banning, in the interest of aesthetics, only the advertising pamphlets.	1	5.0		none
+stsbenchmark-1091	Deirdre Hisler, Government Canyon's manager, said the state has long had its eye on this piece of property and is eager to complete the deal to obtain it.	Deirdre Hisler, Government Canyon's manager, said the state long has coveted this piece of property, and is eager to complete the deal.	1	5.0		none
+stsbenchmark-1152	Gu Kailai murder trial ends in China	Gu Kailai's Murder Trial Ends in China	1	5.0		none
+stsbenchmark-1206	2 French Journalists Killed in Mali	Two French journalists killed in Mali	1	5.0		none
+stsbenchmark-1214	Queen Beatrix of The Netherlands to abdicate for son	Queen Beatrix of the Netherlands abdicates in favour of son	1	5.0		none
+stsbenchmark-1290	CIA chief visits Israel for Syria talks	CIA chief in Israel to discuss situation in Syria	1	5.0		none
+stsbenchmark-1311	Guatemalan court finds former dictator guilty of genocide	Guatemala's former leader found guilty of genocide	1	5.0		none
+stsbenchmark-1317	Stones add second Hyde Park concert	Rolling Stones add second Hyde Park date	1	5.0		none
+stsbenchmark-1320	Car bomb at Swedish consulate in Libya's Benghazi, no casualties	Car Bomb Hits Swedish Consulate in Benghazi, None Hurt	0	5.0		none
+stsbenchmark-1324	On War Criminals and Heroes: The Whitewashing of Ariel Sharon ŔÄ	On war criminals and heroes: The whitewashing of Ariel Sharon	1	5.0		none
+stsbenchmark-1326	Prominent AIDS researchers killed in Malaysian plane crash	Top AIDS Researcher Killed in Malaysia Plane Crash	0	5.0		none
+stsbenchmark-1329	Protests continue in tense Ukraine capital	Protests Continue In Ukraine's Capital	0	5.0		none
+stsbenchmark-1348	British teenager killed in fall from Magaluf hotel	British teenager killed in Magaluf hotel fall	1	5.0		none
+stsbenchmark-1350	Russian opposition leader under house arrest	Russian Opposition Leader Placed Under House Arrest	1	5.0		none
+stsbenchmark-1351	Senate confirms Janet Yellen as chair of US Federal Reserve	Senate confirms Janet Yellen as next Federal Reserve Chair	0	5.0		none
+stsbenchmark-1352	Israel confirms strike on Syria targeted weapons	Israel officials: Strike on Syria targeted weapons	1	5.0		none
+stsbenchmark-1353	Jurors find Jodi Arias eligible for death penalty	Jodi Arias eligible for death penalty, jury says	1	5.0		none
+stsbenchmark-1357	Mt Gox reveals 200,000 'forgotten' bitcoin haul	Mt Gox finds 200,000 'forgotten' bitcoins	0	5.0		none
+stsbenchmark-1364	AbbVie Sours on $55B Shire Deal After Tax Changes	AbbVie cools on $55bn Shire deal after US tax changes	0	5.0		none
