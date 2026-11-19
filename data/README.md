@@ -26,7 +26,7 @@ Each source row (original, modified, paraphrase) became up to two pairs:
 | `chatgpt_source.tsv` | 11,456 | 17,944 | 6,488 | 11,456 | none found |
 | `paws_source.tsv` | 1,737 | 2,750 | 1,062 | 1,688 | all from PAWS dev |
 
-Columns: `group_id` (shared by all pairs with the same original), `sentence1`, `sentence2`,
+Columns: `pair_id` (unique, `<group_id>-<n>`, added so the files can be scored), `group_id` (shared by all pairs with the same original), `sentence1`, `sentence2`,
 `label`, `edit_type`, `proposal_category`, `source_file`, `paws_overlap`.
 
 `edit_type` is RS (role swap), RD, antonym, hypernym, polarity_negation or paraphrase.
