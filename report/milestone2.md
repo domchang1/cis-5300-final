@@ -15,7 +15,7 @@ edit type for the diagnostic data.
 | System | Dev acc. | Dev F1 | Test acc. | Test F1 |
 |---|---:|---:|---:|---:|
 | Training-set majority label (`0`) | 0.5576 | 0.0000 | 0.5580 | 0.0000 |
-| RoBERTa-base cross-encoder | TBD | TBD | TBD | TBD |
+| RoBERTa-base cross-encoder | 0.9464 | 0.9401 | 0.9399 | 0.9324 |
 
 The majority baseline predicts `0` for every pair. Its test accuracy comes from
 4,464 negative labels among 8,000 PAWS-Wiki test pairs; its F1 is 0 because it
@@ -23,8 +23,11 @@ never predicts a paraphrase.
 
 The strong baseline jointly encodes each sentence pair and fine-tunes a
 pretrained RoBERTa-base classifier on PAWS-Wiki train (3 epochs, peak learning
-rate 2e-5 with 6% linear warmup and linear decay, batch size 16, maximum length 128). The highest-accuracy epoch on PAWS-Wiki
-dev is saved, then used once on PAWS-Wiki test.
+rate 2e-5 with 6% linear warmup and linear decay, batch size 16, maximum length
+128). The highest-accuracy epoch on PAWS-Wiki dev is saved, then used once on
+PAWS-Wiki test. Dev accuracy by epoch was 0.9309,
+0.9464 and 0.9433, so the epoch-2 checkpoint was kept. A first run without warmup
+collapsed to predicting `0` for every pair, so warmup is needed for this setup.
 
 ## Changes from the proposal
 
@@ -39,9 +42,32 @@ edit type, split 80/10/10 by seed). Until it is finished we use Sentence Smith
 two of our edit types, and its `paraphrase` rows give valid rewrites. Number and
 date changes, entity substitutions and modality are not covered yet.
 
+## Diagnostic results
+
+The strong baseline's PAWS score hides large gaps on factual edits. On Sentence
+Smith (`chatgpt_source.tsv`, 17,944 pairs, never used for training) it reaches
+only 0.5091 accuracy and 0.5612 F1:
+
+| Edit type | Gold label | Pairs | RoBERTa accuracy |
+|---|---:|---:|---:|
+| paraphrase | 1 | 6,488 | 0.8681 |
+| RS (role swap) | 0 | 1,757 | 0.7769 |
+| RD | 0 | 1,100 | 0.2727 |
+| hypernym | 0 | 939 | 0.2673 |
+| polarity_negation | 0 | 4,182 | 0.2147 |
+| antonym | 0 | 3,478 | 0.1984 |
+
+Role swaps, which PAWS was built around, are mostly caught. Negations and antonyms,
+which change meaning while keeping almost every word, are accepted as paraphrases
+about four times in five. This is the failure our project targets. The majority
+baseline shows why per-type accuracy must be read next to rewrite accuracy: it
+scores 1.0 on every meaning-changing type and 0.0 on rewrites.
+
+Sentence Smith edits are machine-generated and can change more than one fact, so
+we will hand-check a sample of the errors before drawing finer conclusions.
+
 ## Next step
 
-We will run the strong baseline on Sentence Smith and report accuracy by edit
-type next to accuracy on valid rewrites, since an overall PAWS score cannot
-isolate these failures. The majority baseline already shows why both are needed:
-it scores 1.0 on every meaning-changing edit type and 0.0 on rewrites.
+Milestone 3 adds the Sentence-BERT and QQP-only baselines and our first fix:
+fine-tuning on PAWS mixed with hard negatives of these edit types, tested on
+held-out edit types and on the PAWS-Wiki test set.

@@ -30,8 +30,20 @@ prints dev accuracy and F1 after each epoch.
 
 | Split | Accuracy | F1 (label 1) |
 |---|---:|---:|
-| PAWS-Wiki dev (best epoch) | TBD | TBD |
-| PAWS-Wiki test | TBD | TBD |
+| PAWS-Wiki dev (best epoch, 2 of 3) | 0.9464 | 0.9401 |
+| PAWS-Wiki test | 0.9399 | 0.9324 |
 
-Fill these in from the training log and `score.py`; do not substitute numbers
-from the literature.
+Dev accuracy by epoch was 0.9309, 0.9464 and 0.9433, so the epoch-2 checkpoint
+was kept. Run on one NVIDIA L4 in Colab with `--fp16` (about 5 minutes per epoch).
+
+On Sentence Smith (`chatgpt_source.tsv`, evaluation only) the same checkpoint gets
+accuracy 0.5091 and F1 0.5612:
+
+| Edit type | Pairs | Accuracy |
+|---|---:|---:|
+| paraphrase (label 1) | 6,488 | 0.8681 |
+| RS, role swap (label 0) | 1,757 | 0.7769 |
+| RD (label 0) | 1,100 | 0.2727 |
+| hypernym (label 0) | 939 | 0.2673 |
+| polarity_negation (label 0) | 4,182 | 0.2147 |
+| antonym (label 0) | 3,478 | 0.1984 |

@@ -15,8 +15,8 @@ commands below. The other sources remain separate for later diagnostics.
 - `score.py` and `scoring.md`: accuracy and F1 scorer (with per-edit-type breakdown) and formal definition.
 - `simple-baseline.py` and `simple-baseline.md`: majority-label baseline.
 - `strong-baseline.py` and `strong-baseline.md`: RoBERTa cross-encoder baseline.
-- `report/milestone2.md`: draft report content; export a 1–2 page PDF after the
-  strong baseline has a measured result.
+- `report/milestone2.md`, `report/milestone2.tex`, `report/milestone2.pdf`: Milestone 2 report
+  (2 pages) with measured results for both baselines and the Sentence Smith diagnostics.
 
 Run the simple baseline:
 
