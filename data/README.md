@@ -1,7 +1,11 @@
 # Paraphrase detection data
 
-Three sources, kept separate. Only `paws_wiki` has train/dev/test splits.
-`sentence_smith` and `paraphrasus` are evaluation-only.
+Three external sources are kept separate. Of these, only `paws_wiki` has
+train/dev/test splits. `sentence_smith` and `paraphrasus` are evaluation-only.
+
+The new synthetic [fact_sensitive](fact_sensitive/README.md) corpus has its own
+seed-disjoint splits and a targeted training subset for the Milestone 3 extension.
+Independent human review is pending; read its data card before use.
 
 All data files are UTF-8 TSV with a header row. Sentences contain literal quotes, so
 load with `pandas.read_csv(path, sep="\t", quoting=3)`. Label 1 = paraphrase, 0 = not.

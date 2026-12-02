@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "random_seed": 5300,
+  "generator": "scripts/build_fact_sensitive.py",
+  "splits": {
+    "train": {
+      "rows": 6720,
+      "seeds": 480,
+      "labels": {
+        "0": 3360,
+        "1": 3360
+      },
+      "negative_types": {
+        "modality": 480,
+        "number": 480,
+        "antonym": 480,
+        "entity": 480,
+        "role_swap": 480,
+        "negation": 480,
+        "date": 480
+      },
+      "sha256": "cb9e4bc76512d4ffc9e9f4a496f9ad5a45186453f407cda18a91bbc7a5ce919f"
+    },
+    "dev": {
+      "rows": 840,
+      "seeds": 60,
+      "labels": {
+        "0": 420,
+        "1": 420
+      },
+      "negative_types": {
+        "antonym": 60,
+        "date": 60,
+        "negation": 60,
+        "entity": 60,
+        "number": 60,
+        "modality": 60,
+        "role_swap": 60
+      },
+      "sha256": "72e4f99a9c496fbf61efc394ba7d5853f36a20b1adb3957c0ddcb100ae20b170"
+    },
+    "test": {
+      "rows": 840,
+      "seeds": 60,
+      "labels": {
+        "1": 420,
+        "0": 420
+      },
+      "negative_types": {
+        "role_swap": 60,
+        "modality": 60,
+        "antonym": 60,
+        "negation": 60,
+        "number": 60,
+        "date": 60,
+        "entity": 60
+      },
+      "sha256": "50c2cb9a60b8bc84c92eaf98eda8eab3d7da08b454d8d95c34adb29d00cbeb5a"
+    },
+    "challenge": {
+      "rows": 1400,
+      "seeds": 100,
+      "labels": {
+        "0": 700,
+        "1": 700
+      },
+      "negative_types": {
+        "modality": 100,
+        "date": 100,
+        "role_swap": 100,
+        "entity": 100,
+        "number": 100,
+        "negation": 100,
+        "antonym": 100
+      },
+      "sha256": "d3ba4229d6c0d4f3452572d017e83daedb640518086d70867e3cee110541d333"
+    },
+    "train_targeted": {
+      "rows": 1920,
+      "seeds": 480,
+      "labels": {
+        "1": 960,
+        "0": 960
+      },
+      "negative_types": {
+        "antonym": 480,
+        "negation": 480
+      },
+      "sha256": "63b84895c3c0bf86df0a1c77575c50215e942d0cdfdbd8e12059af639bbc1f8b"
+    }
+  }
+}

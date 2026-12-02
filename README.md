@@ -29,3 +29,20 @@ python score.py data/paws_wiki/test.tsv predictions/simple-test.tsv --metric bot
 Run the strong baseline using the commands in `strong-baseline.md`. Python 3.10+
 and a CUDA GPU are recommended (about an hour on a Colab T4 with `--fp16`). The
 checkpoint is not included in the repo.
+
+## Milestone 3 controlled augmentation data
+
+[Data card and usage](data/fact_sensitive/README.md): 9,800 synthetic pairs across
+seven factual edit types, with seed/entity-disjoint train/dev/test splits and a
+separate predicate/template challenge. `train_targeted.tsv` is a 1,920-pair subset
+for the negation/antonym extension. The 56-pair training review queue still needs
+independent human annotation; no model improvement is claimed yet.
+
+```sh
+python scripts/validate_fact_sensitive.py
+python scripts/mix_fact_sensitive.py --output predictions/paws-plus-targeted.tsv
+```
+
+Generation rules, source records, reproducibility hashes, validation results and
+an exact RoBERTa token-length check are included. All three existing datasets
+remain unchanged and the external evaluation data stays out of the training mix.

@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "splits": {
+    "train": {
+      "pairs": 6720,
+      "seeds": 480,
+      "labels": {
+        "0": 3360,
+        "1": 3360
+      },
+      "negative_types": {
+        "modality": 480,
+        "number": 480,
+        "antonym": 480,
+        "entity": 480,
+        "role_swap": 480,
+        "negation": 480,
+        "date": 480
+      }
+    },
+    "dev": {
+      "pairs": 840,
+      "seeds": 60,
+      "labels": {
+        "0": 420,
+        "1": 420
+      },
+      "negative_types": {
+        "antonym": 60,
+        "date": 60,
+        "negation": 60,
+        "entity": 60,
+        "number": 60,
+        "modality": 60,
+        "role_swap": 60
+      }
+    },
+    "test": {
+      "pairs": 840,
+      "seeds": 60,
+      "labels": {
+        "1": 420,
+        "0": 420
+      },
+      "negative_types": {
+        "role_swap": 60,
+        "modality": 60,
+        "antonym": 60,
+        "negation": 60,
+        "number": 60,
+        "date": 60,
+        "entity": 60
+      }
+    },
+    "challenge": {
+      "pairs": 1400,
+      "seeds": 100,
+      "labels": {
+        "0": 700,
+        "1": 700
+      },
+      "negative_types": {
+        "modality": 100,
+        "date": 100,
+        "role_swap": 100,
+        "entity": 100,
+        "number": 100,
+        "negation": 100,
+        "antonym": 100
+      }
+    }
+  },
+  "targeted_train_pairs": 1920,
+  "training_review_queue_pairs": 56,
+  "existing_data_overlap": {
+    "paws_wiki": {
+      "existing_pairs_checked": 65401,
+      "normalized_sentence_matches": 0
+    },
+    "sentence_smith": {
+      "existing_pairs_checked": 20694,
+      "normalized_sentence_matches": 0
+    },
+    "paraphrasus": {
+      "existing_pairs_checked": 68101,
+      "normalized_sentence_matches": 0
+    }
+  },
+  "scope": "Structural and semantic-record checks; not independent human or NLI validation."
+}

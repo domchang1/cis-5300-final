@@ -1,0 +1,40 @@
+{
+  "tokenizer": "FacebookAI/roberta-base",
+  "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+  "tokenizers_version": "0.23.3",
+  "tokenizer_sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+  "truncation_enabled": false,
+  "includes_special_tokens": true,
+  "splits": {
+    "train": {
+      "pairs": 6720,
+      "maximum_pair_tokens": 71,
+      "pairs_over_128": 0,
+      "data_sha256": "cb9e4bc76512d4ffc9e9f4a496f9ad5a45186453f407cda18a91bbc7a5ce919f"
+    },
+    "dev": {
+      "pairs": 840,
+      "maximum_pair_tokens": 70,
+      "pairs_over_128": 0,
+      "data_sha256": "72e4f99a9c496fbf61efc394ba7d5853f36a20b1adb3957c0ddcb100ae20b170"
+    },
+    "test": {
+      "pairs": 840,
+      "maximum_pair_tokens": 69,
+      "pairs_over_128": 0,
+      "data_sha256": "50c2cb9a60b8bc84c92eaf98eda8eab3d7da08b454d8d95c34adb29d00cbeb5a"
+    },
+    "challenge": {
+      "pairs": 1400,
+      "maximum_pair_tokens": 78,
+      "pairs_over_128": 0,
+      "data_sha256": "d3ba4229d6c0d4f3452572d017e83daedb640518086d70867e3cee110541d333"
+    },
+    "train_targeted": {
+      "pairs": 1920,
+      "maximum_pair_tokens": 71,
+      "pairs_over_128": 0,
+      "data_sha256": "63b84895c3c0bf86df0a1c77575c50215e942d0cdfdbd8e12059af639bbc1f8b"
+    }
+  }
+}
