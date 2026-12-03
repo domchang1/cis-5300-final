@@ -46,3 +46,15 @@ python scripts/mix_fact_sensitive.py --output predictions/paws-plus-targeted.tsv
 Generation rules, source records, reproducibility hashes, validation results and
 an exact RoBERTa token-length check are included. All three existing datasets
 remain unchanged and the external evaluation data stays out of the training mix.
+
+## M3 teammate handoff
+
+The prepared training mixture is committed at
+`data/training/paws_plus_targeted.tsv` (51,321 rows). Verify it with
+`python scripts/prepare_m3_data.py --verify-only`.
+
+[Short teammate checklist](M3_TODO.md) and [full training/evaluation guide](docs/m3_workflow.md).
+`scripts/evaluate_m3.py` compares local M2/M3 checkpoint folders, saves predictions,
+and writes overall/per-edit tables. It defaults to development evaluation; fixed
+tests require `--split test`. Human review and the actual augmented-model run are
+still pending. Model checkpoints and evaluation run folders remain Git-ignored.

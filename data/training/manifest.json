@@ -1,0 +1,25 @@
+{
+  "description": "PAWS-Wiki train + synthetic negation/antonym training pairs",
+  "review_status": "independent_human_review_pending_for_synthetic_examples",
+  "inputs": {
+    "paws_train": {
+      "path": "data/paws_wiki/train.tsv",
+      "sha256": "28cea292e3fe964ca951cc3fd08e8edcdc31ea7118eafc7b9725b5702e78f50c",
+      "rows": 49401
+    },
+    "augmentation_train": {
+      "path": "data/fact_sensitive/train_targeted.tsv",
+      "sha256": "63b84895c3c0bf86df0a1c77575c50215e942d0cdfdbd8e12059af639bbc1f8b",
+      "rows": 1920
+    }
+  },
+  "output": {
+    "file": "paws_plus_targeted.tsv",
+    "sha256": "c68789cec463b57a74b36ce92fa85ac69af6a20d8fbf74fb65cf4fceb7bfa93f",
+    "rows": 51321,
+    "labels": {
+      "0": 28532,
+      "1": 22789
+    }
+  }
+}
