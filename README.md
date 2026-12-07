@@ -1,6 +1,6 @@
 # Fact-sensitive paraphrase detection
 
-Milestone 2 scaffold for binary paraphrase detection. Label `1` means both
+Course project for binary paraphrase detection. Label `1` means both
 sentences have the same meaning; label `0` means a meaning-changing difference.
 
 ## Data
@@ -8,7 +8,7 @@ sentences have the same meaning; label `0` means a meaning-changing difference.
 `data/` contains the attached archive's PAWS-Wiki, Sentence Smith, and
 PARAPHRASUS TSV files. See [data/README.md](data/README.md) for provenance,
 overlap, labels, and licensing notes. Only PAWS-Wiki is used by the baseline
-commands below. The other sources remain separate for later diagnostics.
+commands below. The other sources remain separate from training; Sentence Smith is used for the M3 diagnostic evaluation.
 
 ## Milestone 2 files
 
@@ -36,7 +36,7 @@ checkpoint is not included in the repo.
 seven factual edit types, with seed/entity-disjoint train/dev/test splits and a
 separate predicate/template challenge. `train_targeted.tsv` is a 1,920-pair subset
 for the negation/antonym extension. The 56-pair training review queue still needs
-independent human annotation; no model improvement is claimed yet.
+independent human annotation.
 
 ```sh
 python scripts/validate_fact_sensitive.py
@@ -47,14 +47,15 @@ Generation rules, source records, reproducibility hashes, validation results and
 an exact RoBERTa token-length check are included. All three existing datasets
 remain unchanged and the external evaluation data stays out of the training mix.
 
-## M3 teammate handoff
+## Milestone 3 experiment and results
 
 The prepared training mixture is committed at
 `data/training/paws_plus_targeted.tsv` (51,321 rows). Verify it with
 `python scripts/prepare_m3_data.py --verify-only`.
 
-[Short teammate checklist](M3_TODO.md) and [full training/evaluation guide](docs/m3_workflow.md).
-`scripts/evaluate_m3.py` compares local M2/M3 checkpoint folders, saves predictions,
-and writes overall/per-edit tables. It defaults to development evaluation; fixed
-tests require `--split test`. Human review and the actual augmented-model run are
-still pending. Model checkpoints and evaluation run folders remain Git-ignored.
+[Training and evaluation workflow](docs/m3_workflow.md) explains how to
+reproduce the comparison. [Measured results](results/m3/README.md) include
+training logs, development and test predictions, score tables, and run
+provenance. The compared PAWS-only baseline was retrained for M3; it is not
+the original M2 checkpoint. Model checkpoints remain outside Git, and the
+synthetic review queue still lacks independent human annotation.

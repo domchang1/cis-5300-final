@@ -1,0 +1,240 @@
+{
+  "paws-test": {
+    "m2": {
+      "n": 8000,
+      "accuracy": 0.936,
+      "f1": 0.9292817679558011,
+      "by_edit_type": {}
+    },
+    "m3": {
+      "n": 8000,
+      "accuracy": 0.9385,
+      "f1": 0.9318181818181818,
+      "by_edit_type": {}
+    }
+  },
+  "facts-test": {
+    "m2": {
+      "n": 840,
+      "accuracy": 0.6214285714285714,
+      "f1": 0.7253886010362695,
+      "by_edit_type": {
+        "antonym": {
+          "n": 60,
+          "accuracy": 0.016666666666666666
+        },
+        "date": {
+          "n": 60,
+          "accuracy": 0.0
+        },
+        "entity": {
+          "n": 60,
+          "accuracy": 0.6833333333333333
+        },
+        "modality": {
+          "n": 60,
+          "accuracy": 0.016666666666666666
+        },
+        "negation": {
+          "n": 60,
+          "accuracy": 0.5
+        },
+        "number": {
+          "n": 60,
+          "accuracy": 0.016666666666666666
+        },
+        "paraphrase": {
+          "n": 420,
+          "accuracy": 1.0
+        },
+        "role_swap": {
+          "n": 60,
+          "accuracy": 0.4666666666666667
+        }
+      }
+    },
+    "m3": {
+      "n": 840,
+      "accuracy": 0.7238095238095238,
+      "f1": 0.7835820895522388,
+      "by_edit_type": {
+        "antonym": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "date": {
+          "n": 60,
+          "accuracy": 0.0
+        },
+        "entity": {
+          "n": 60,
+          "accuracy": 0.6833333333333333
+        },
+        "modality": {
+          "n": 60,
+          "accuracy": 0.0
+        },
+        "negation": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "number": {
+          "n": 60,
+          "accuracy": 0.0
+        },
+        "paraphrase": {
+          "n": 420,
+          "accuracy": 1.0
+        },
+        "role_swap": {
+          "n": 60,
+          "accuracy": 0.45
+        }
+      }
+    }
+  },
+  "facts-challenge": {
+    "m2": {
+      "n": 1400,
+      "accuracy": 0.6228571428571429,
+      "f1": 0.7258566978193146,
+      "by_edit_type": {
+        "antonym": {
+          "n": 100,
+          "accuracy": 0.0
+        },
+        "date": {
+          "n": 100,
+          "accuracy": 0.0
+        },
+        "entity": {
+          "n": 100,
+          "accuracy": 0.82
+        },
+        "modality": {
+          "n": 100,
+          "accuracy": 0.0
+        },
+        "negation": {
+          "n": 100,
+          "accuracy": 0.42
+        },
+        "number": {
+          "n": 100,
+          "accuracy": 0.06
+        },
+        "paraphrase": {
+          "n": 700,
+          "accuracy": 0.9985714285714286
+        },
+        "role_swap": {
+          "n": 100,
+          "accuracy": 0.43
+        }
+      }
+    },
+    "m3": {
+      "n": 1400,
+      "accuracy": 0.7307142857142858,
+      "f1": 0.7878446820483962,
+      "by_edit_type": {
+        "antonym": {
+          "n": 100,
+          "accuracy": 1.0
+        },
+        "date": {
+          "n": 100,
+          "accuracy": 0.0
+        },
+        "entity": {
+          "n": 100,
+          "accuracy": 0.82
+        },
+        "modality": {
+          "n": 100,
+          "accuracy": 0.0
+        },
+        "negation": {
+          "n": 100,
+          "accuracy": 1.0
+        },
+        "number": {
+          "n": 100,
+          "accuracy": 0.0
+        },
+        "paraphrase": {
+          "n": 700,
+          "accuracy": 1.0
+        },
+        "role_swap": {
+          "n": 100,
+          "accuracy": 0.41
+        }
+      }
+    }
+  },
+  "sentence-smith-chatgpt": {
+    "m2": {
+      "n": 17944,
+      "accuracy": 0.5222358448506464,
+      "f1": 0.5784530658405861,
+      "by_edit_type": {
+        "RD": {
+          "n": 1100,
+          "accuracy": 0.23363636363636364
+        },
+        "RS": {
+          "n": 1757,
+          "accuracy": 0.7444507683551508
+        },
+        "antonym": {
+          "n": 3478,
+          "accuracy": 0.21506612995974697
+        },
+        "hypernym": {
+          "n": 939,
+          "accuracy": 0.23535676251331203
+        },
+        "paraphrase": {
+          "n": 6488,
+          "accuracy": 0.906596794081381
+        },
+        "polarity_negation": {
+          "n": 4182,
+          "accuracy": 0.22835963653754185
+        }
+      }
+    },
+    "m3": {
+      "n": 17944,
+      "accuracy": 0.6065537226928222,
+      "f1": 0.6130658774525923,
+      "by_edit_type": {
+        "RD": {
+          "n": 1100,
+          "accuracy": 0.31363636363636366
+        },
+        "RS": {
+          "n": 1757,
+          "accuracy": 0.7729083665338645
+        },
+        "antonym": {
+          "n": 3478,
+          "accuracy": 0.38441633122484187
+        },
+        "hypernym": {
+          "n": 939,
+          "accuracy": 0.3514376996805112
+        },
+        "paraphrase": {
+          "n": 6488,
+          "accuracy": 0.8620530209617756
+        },
+        "polarity_negation": {
+          "n": 4182,
+          "accuracy": 0.45934959349593496
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "utc_time": "2026-12-07T05:04:20.357008+00:00",
+  "git_commit": "44e2677f412ca0c328227765cd05323c9bb7a356",
+  "mode": "predict-and-score",
+  "split": "test",
+  "batch_size": 16,
+  "max_length": 128,
+  "fp16_requested": true,
+  "versions": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "checkpoints": {
+    "m2": {
+      "path": "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-base-retrained",
+      "config_sha256": "f097b5e12359a79e3e9c0fa1d9bfc31b995b88313120503a31af20742ecf53f7",
+      "weights_sha256": {
+        "model.safetensors": "b8a9df64568cb73febbfad0f9e9e03a4942583a6052501f47961dca5f159ce6d"
+      }
+    },
+    "m3": {
+      "path": "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-targeted",
+      "config_sha256": "f097b5e12359a79e3e9c0fa1d9bfc31b995b88313120503a31af20742ecf53f7",
+      "weights_sha256": {
+        "model.safetensors": "089ae82612cc116d0504211649948a86f770984f72889d72fd2fe4f3a66e7a9d"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "dataset": "paws-test",
+      "model": "m2",
+      "gold_path": "/content/cis-5300-final/data/paws_wiki/test.tsv",
+      "gold_sha256": "51fc5f45bf33e7991a0c09b38bb4ff1ee482afd170128ae5ae5d8c4ba1d250cf",
+      "predictions_path": "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m2-paws-test.tsv",
+      "predictions_sha256": "a6719adee232ba9eebe75c23a16c1665cfc23886032cf0ae24d00f98ff71705c",
+      "command": [
+        "/usr/bin/python3",
+        "/content/cis-5300-final/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-base-retrained",
+        "--input",
+        "/content/cis-5300-final/data/paws_wiki/test.tsv",
+        "--output",
+        "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m2-paws-test.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "paws-test",
+      "model": "m3",
+      "gold_path": "/content/cis-5300-final/data/paws_wiki/test.tsv",
+      "gold_sha256": "51fc5f45bf33e7991a0c09b38bb4ff1ee482afd170128ae5ae5d8c4ba1d250cf",
+      "predictions_path": "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m3-paws-test.tsv",
+      "predictions_sha256": "8864dce49a9f84fd695fd66369ccf39c59e6963b58f3a308c7ceae16e87c764e",
+      "command": [
+        "/usr/bin/python3",
+        "/content/cis-5300-final/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-targeted",
+        "--input",
+        "/content/cis-5300-final/data/paws_wiki/test.tsv",
+        "--output",
+        "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m3-paws-test.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-test",
+      "model": "m2",
+      "gold_path": "/content/cis-5300-final/data/fact_sensitive/test.tsv",
+      "gold_sha256": "50c2cb9a60b8bc84c92eaf98eda8eab3d7da08b454d8d95c34adb29d00cbeb5a",
+      "predictions_path": "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m2-facts-test.tsv",
+      "predictions_sha256": "09a43e26b02a75fd21005d34e793a0e52ec84e77e60e3deb08e6d07740c6a4ec",
+      "command": [
+        "/usr/bin/python3",
+        "/content/cis-5300-final/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-base-retrained",
+        "--input",
+        "/content/cis-5300-final/data/fact_sensitive/test.tsv",
+        "--output",
+        "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m2-facts-test.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-test",
+      "model": "m3",
+      "gold_path": "/content/cis-5300-final/data/fact_sensitive/test.tsv",
+      "gold_sha256": "50c2cb9a60b8bc84c92eaf98eda8eab3d7da08b454d8d95c34adb29d00cbeb5a",
+      "predictions_path": "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m3-facts-test.tsv",
+      "predictions_sha256": "4e8772f00fd8dfbb2f537fb986e7500df9f169b7c54b5d145773a599c28321a6",
+      "command": [
+        "/usr/bin/python3",
+        "/content/cis-5300-final/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-targeted",
+        "--input",
+        "/content/cis-5300-final/data/fact_sensitive/test.tsv",
+        "--output",
+        "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m3-facts-test.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-challenge",
+      "model": "m2",
+      "gold_path": "/content/cis-5300-final/data/fact_sensitive/challenge.tsv",
+      "gold_sha256": "d3ba4229d6c0d4f3452572d017e83daedb640518086d70867e3cee110541d333",
+      "predictions_path": "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m2-facts-challenge.tsv",
+      "predictions_sha256": "0f1b94bb3e4b237dedb4d62b074771a19c0d6fd2581376e30161ca9833416db3",
+      "command": [
+        "/usr/bin/python3",
+        "/content/cis-5300-final/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-base-retrained",
+        "--input",
+        "/content/cis-5300-final/data/fact_sensitive/challenge.tsv",
+        "--output",
+        "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m2-facts-challenge.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-challenge",
+      "model": "m3",
+      "gold_path": "/content/cis-5300-final/data/fact_sensitive/challenge.tsv",
+      "gold_sha256": "d3ba4229d6c0d4f3452572d017e83daedb640518086d70867e3cee110541d333",
+      "predictions_path": "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m3-facts-challenge.tsv",
+      "predictions_sha256": "520b883132d4eb7c478024914a919f7c65c86120d32d25373317009138d2df8b",
+      "command": [
+        "/usr/bin/python3",
+        "/content/cis-5300-final/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-targeted",
+        "--input",
+        "/content/cis-5300-final/data/fact_sensitive/challenge.tsv",
+        "--output",
+        "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m3-facts-challenge.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "sentence-smith-chatgpt",
+      "model": "m2",
+      "gold_path": "/content/cis-5300-final/data/sentence_smith/chatgpt_source.tsv",
+      "gold_sha256": "1afc83b4f3b126cc38c194ffee3659106cbd32409d0102a1ba71931cf838500e",
+      "predictions_path": "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m2-sentence-smith-chatgpt.tsv",
+      "predictions_sha256": "e814005ea7493c0415bf6e5db9c3394d549e9a90f5b815fac6bf23962c7d9b4f",
+      "command": [
+        "/usr/bin/python3",
+        "/content/cis-5300-final/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-base-retrained",
+        "--input",
+        "/content/cis-5300-final/data/sentence_smith/chatgpt_source.tsv",
+        "--output",
+        "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m2-sentence-smith-chatgpt.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "sentence-smith-chatgpt",
+      "model": "m3",
+      "gold_path": "/content/cis-5300-final/data/sentence_smith/chatgpt_source.tsv",
+      "gold_sha256": "1afc83b4f3b126cc38c194ffee3659106cbd32409d0102a1ba71931cf838500e",
+      "predictions_path": "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m3-sentence-smith-chatgpt.tsv",
+      "predictions_sha256": "3c23f57c4e72515f034266cb502d03e391071a8c20ca3ccc52dfd31952938456",
+      "command": [
+        "/usr/bin/python3",
+        "/content/cis-5300-final/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/drive/MyDrive/cis5300-m3/checkpoints/roberta-targeted",
+        "--input",
+        "/content/cis-5300-final/data/sentence_smith/chatgpt_source.tsv",
+        "--output",
+        "/content/drive/MyDrive/cis5300-m3/predictions/m3-test/m3-sentence-smith-chatgpt.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    }
+  ]
+}

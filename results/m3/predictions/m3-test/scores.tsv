@@ -1,0 +1,9 @@
+dataset	model	n	accuracy	f1
+paws-test	m2	8000	0.936000	0.929282
+paws-test	m3	8000	0.938500	0.931818
+facts-test	m2	840	0.621429	0.725389
+facts-test	m3	840	0.723810	0.783582
+facts-challenge	m2	1400	0.622857	0.725857
+facts-challenge	m3	1400	0.730714	0.787845
+sentence-smith-chatgpt	m2	17944	0.522236	0.578453
+sentence-smith-chatgpt	m3	17944	0.606554	0.613066

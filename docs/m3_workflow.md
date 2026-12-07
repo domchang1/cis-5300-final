@@ -1,8 +1,9 @@
-# M3 training and comparison
+# M3 training and comparison workflow
 
-Data preparation can be done without any model checkpoint or GPU. Only the
-teammate running predictions needs the M2 model. This experiment trains a new
-RoBERTa-base model on augmented data; it does not continue training the M2 model.
+The first measured comparison is archived in
+[results/m3/](../results/m3/README.md). Data preparation can be done without a
+model checkpoint or GPU. This experiment trains a new RoBERTa-base model on
+augmented data; it does not continue training the PAWS-only model.
 
 ## 1. Pull, review, and verify
 
@@ -20,10 +21,11 @@ error should be fixed in the generator/source examples and the mixture rebuilt.
 Do not edit the mixture alone. Its exact 51,321 rows and source hashes are in
 `data/training/manifest.json`.
 
-Keep the full M2 `save_pretrained` folder (model weights, config, and tokenizer
-files) at `checkpoints/roberta-base`, or supply its actual path with
-`--baseline-model`. That folder stays out of Git. Do not retrain M2 if the
-original checkpoint is available.
+Keep the full PAWS-only `save_pretrained` folder (model weights, config, and
+tokenizer files) at `checkpoints/roberta-base`, or supply its actual path with
+`--baseline-model`. That folder stays out of Git. The archived M3 comparison
+used a PAWS-only baseline retrained with the same trainer, not the original M2
+checkpoint; the saved `run.json` files identify that baseline.
 
 ## 2. Train one augmented model
 
@@ -112,7 +114,8 @@ Score-only mode records checkpoint identity as unverified in `rescoring.json`:
 it cannot prove which model created supplied predictions. It preserves the
 original `run.json` from inference.
 
-`predictions/` and `checkpoints/` are Git-ignored. Save the full run folder in
-Drive or other persistent project storage. After an actual run, copy the desired
-comparison and provenance into the report/submission folder. No measured M3
-scores are supplied by this handoff; the 1-page report and slides need real results.
+The root `predictions/` and checkpoint folders remain Git-ignored. The first
+run's prediction TSVs, score tables, provenance, and training logs have been
+archived in `results/m3/`. Keep complete model/tokenizer checkpoints in shared
+project storage. The one-page report and draft presentation are separate
+deliverables.

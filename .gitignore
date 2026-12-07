@@ -1,6 +1,6 @@
 __pycache__/
 .venv/
 checkpoints/
-predictions/
+/predictions/
 *.pyc
 .DS_Store

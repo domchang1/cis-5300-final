@@ -1,0 +1,5 @@
+dataset	model	n	accuracy	f1
+paws-dev	m2	8000	0.944125	0.938319
+paws-dev	m3	8000	0.943625	0.937870
+facts-dev	m2	840	0.626190	0.727903
+facts-dev	m3	840	0.720238	0.781395

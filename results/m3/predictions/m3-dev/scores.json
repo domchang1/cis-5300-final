@@ -1,0 +1,96 @@
+{
+  "paws-dev": {
+    "m2": {
+      "n": 8000,
+      "accuracy": 0.944125,
+      "f1": 0.9383193045398096,
+      "by_edit_type": {}
+    },
+    "m3": {
+      "n": 8000,
+      "accuracy": 0.943625,
+      "f1": 0.9378702300592369,
+      "by_edit_type": {}
+    }
+  },
+  "facts-dev": {
+    "m2": {
+      "n": 840,
+      "accuracy": 0.6261904761904762,
+      "f1": 0.7279029462738301,
+      "by_edit_type": {
+        "antonym": {
+          "n": 60,
+          "accuracy": 0.016666666666666666
+        },
+        "date": {
+          "n": 60,
+          "accuracy": 0.0
+        },
+        "entity": {
+          "n": 60,
+          "accuracy": 0.7666666666666667
+        },
+        "modality": {
+          "n": 60,
+          "accuracy": 0.016666666666666666
+        },
+        "negation": {
+          "n": 60,
+          "accuracy": 0.45
+        },
+        "number": {
+          "n": 60,
+          "accuracy": 0.06666666666666667
+        },
+        "paraphrase": {
+          "n": 420,
+          "accuracy": 1.0
+        },
+        "role_swap": {
+          "n": 60,
+          "accuracy": 0.45
+        }
+      }
+    },
+    "m3": {
+      "n": 840,
+      "accuracy": 0.7202380952380952,
+      "f1": 0.7813953488372093,
+      "by_edit_type": {
+        "antonym": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "date": {
+          "n": 60,
+          "accuracy": 0.0
+        },
+        "entity": {
+          "n": 60,
+          "accuracy": 0.6833333333333333
+        },
+        "modality": {
+          "n": 60,
+          "accuracy": 0.0
+        },
+        "negation": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "number": {
+          "n": 60,
+          "accuracy": 0.0
+        },
+        "paraphrase": {
+          "n": 420,
+          "accuracy": 1.0
+        },
+        "role_swap": {
+          "n": 60,
+          "accuracy": 0.4
+        }
+      }
+    }
+  }
+}
