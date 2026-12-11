@@ -59,3 +59,19 @@ training logs, development and test predictions, score tables, and run
 provenance. The compared PAWS-only baseline was retrained for M3; it is not
 the original M2 checkpoint. Model checkpoints remain outside Git, and the
 synthetic review queue still lacks independent human annotation.
+
+## Extension 2 (planned): edit-type coverage
+
+Extension 1 fixed negation and antonym edits only; date, number and modality
+edits are still accepted as paraphrases almost every time. Extension 2 trains
+with all seven synthetic edit types, with a size-matched variant and a
+held-out-type variant. [Plan and run instructions](docs/extension2.md).
+
+```sh
+python3 scripts/build_ext2_mixture.py --preset all --output predictions/ext2/paws-plus-all.tsv
+bash scripts/run_ext2.sh all        # on a GPU: build, train, predict, compare
+```
+
+A blind review sheet for the 56 synthetic review pairs is in
+[data/fact_sensitive/human_review/](data/fact_sensitive/human_review/README.md);
+score it with `python3 scripts/score_review.py`.
