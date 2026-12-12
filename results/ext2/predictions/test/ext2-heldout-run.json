@@ -1,0 +1,105 @@
+{
+  "utc_time": "2026-12-12T00:11:57.050478+00:00",
+  "name": "ext2-heldout",
+  "split": "test",
+  "checkpoint": {
+    "path": "/content/checkpoints/roberta-ext2-heldout",
+    "config_sha256": "49315e024146dedde350d3e59ee8e0f685136b83b8c9ee3e7064434d02685627",
+    "weights_sha256": {
+      "model.safetensors": "cb58a161fd0964a95128ba44bddd7cdb99199bd554f368aaaff8caca1a9cc896"
+    }
+  },
+  "batch_size": 16,
+  "max_length": 128,
+  "fp16_requested": true,
+  "artifacts": [
+    {
+      "dataset": "paws-test",
+      "gold_sha256": "51fc5f45bf33e7991a0c09b38bb4ff1ee482afd170128ae5ae5d8c4ba1d250cf",
+      "predictions": "ext2-heldout-paws-test.tsv",
+      "predictions_sha256": "11da8ab1af7aec906564a8cba398832ad584233d4e08791f287f9e95c36e1072",
+      "command": [
+        "/usr/bin/python3",
+        "/content/repo/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/checkpoints/roberta-ext2-heldout",
+        "--input",
+        "/content/repo/data/paws_wiki/test.tsv",
+        "--output",
+        "/content/repo/predictions/ext2/test/ext2-heldout-paws-test.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-test",
+      "gold_sha256": "50c2cb9a60b8bc84c92eaf98eda8eab3d7da08b454d8d95c34adb29d00cbeb5a",
+      "predictions": "ext2-heldout-facts-test.tsv",
+      "predictions_sha256": "4da3028dc3ba0e7c6ee98a9ab5dc55dd93f900a24816064c729543d02cd929e4",
+      "command": [
+        "/usr/bin/python3",
+        "/content/repo/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/checkpoints/roberta-ext2-heldout",
+        "--input",
+        "/content/repo/data/fact_sensitive/test.tsv",
+        "--output",
+        "/content/repo/predictions/ext2/test/ext2-heldout-facts-test.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-challenge",
+      "gold_sha256": "d3ba4229d6c0d4f3452572d017e83daedb640518086d70867e3cee110541d333",
+      "predictions": "ext2-heldout-facts-challenge.tsv",
+      "predictions_sha256": "822d08e166e1df52e4941b2892e65e98f7d2e562c5cf3a945ab0cfddc8b1c74e",
+      "command": [
+        "/usr/bin/python3",
+        "/content/repo/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/checkpoints/roberta-ext2-heldout",
+        "--input",
+        "/content/repo/data/fact_sensitive/challenge.tsv",
+        "--output",
+        "/content/repo/predictions/ext2/test/ext2-heldout-facts-challenge.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "sentence-smith-chatgpt",
+      "gold_sha256": "1afc83b4f3b126cc38c194ffee3659106cbd32409d0102a1ba71931cf838500e",
+      "predictions": "ext2-heldout-sentence-smith-chatgpt.tsv",
+      "predictions_sha256": "d6c87ffa16a4ee18a3b33bb918015104161a88015c320b722a57031b2cafd8f8",
+      "command": [
+        "/usr/bin/python3",
+        "/content/repo/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/checkpoints/roberta-ext2-heldout",
+        "--input",
+        "/content/repo/data/sentence_smith/chatgpt_source.tsv",
+        "--output",
+        "/content/repo/predictions/ext2/test/ext2-heldout-sentence-smith-chatgpt.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    }
+  ]
+}

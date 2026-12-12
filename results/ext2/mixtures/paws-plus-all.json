@@ -1,0 +1,51 @@
+{
+  "types": [
+    "negation",
+    "antonym",
+    "role_swap",
+    "number",
+    "date",
+    "entity",
+    "modality"
+  ],
+  "held_out_types": [],
+  "max_seeds": null,
+  "sample_seed": null,
+  "inputs": {
+    "paws_train": {
+      "path": "data/paws_wiki/train.tsv",
+      "sha256": "28cea292e3fe964ca951cc3fd08e8edcdc31ea7118eafc7b9725b5702e78f50c"
+    },
+    "synthetic_train": {
+      "path": "data/fact_sensitive/train.tsv",
+      "sha256": "cb9e4bc76512d4ffc9e9f4a496f9ad5a45186453f407cda18a91bbc7a5ce919f"
+    }
+  },
+  "synthetic_pairs": 6720,
+  "synthetic_seed_events": 480,
+  "synthetic_by_type_and_label": {
+    "antonym/0": 480,
+    "antonym/1": 480,
+    "date/0": 480,
+    "date/1": 480,
+    "entity/0": 480,
+    "entity/1": 480,
+    "modality/0": 480,
+    "modality/1": 480,
+    "negation/0": 480,
+    "negation/1": 480,
+    "number/0": 480,
+    "number/1": 480,
+    "role_swap/0": 480,
+    "role_swap/1": 480
+  },
+  "output": {
+    "path": "predictions/ext2/paws-plus-all.tsv",
+    "rows": 56121,
+    "sha256": "241343cf6745a965e420780083c2e1e286a567f0fca34c7db1ea35eb8acfa701",
+    "labels": {
+      "0": 30932,
+      "1": 25189
+    }
+  }
+}

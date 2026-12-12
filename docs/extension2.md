@@ -2,8 +2,9 @@
 
 Planning notes and run instructions for the second extension. Numbers quoted
 here come from `results/m3/` (paired baseline vs. Extension 1, test split).
-Confirm the plan with our mentor before running, since extensions should be
-agreed with them.
+
+**Status:** all three runs were trained and evaluated on Dec 11, 2026. Measured
+results are archived in [results/ext2/](../results/ext2/README.md).
 
 ## Why
 

@@ -60,12 +60,13 @@ provenance. The compared PAWS-only baseline was retrained for M3; it is not
 the original M2 checkpoint. Model checkpoints remain outside Git, and the
 synthetic review queue still lacks independent human annotation.
 
-## Extension 2 (planned): edit-type coverage
+## Extension 2: edit-type coverage
 
 Extension 1 fixed negation and antonym edits only; date, number and modality
 edits are still accepted as paraphrases almost every time. Extension 2 trains
 with all seven synthetic edit types, with a size-matched variant and a
-held-out-type variant. [Plan and run instructions](docs/extension2.md).
+held-out-type variant. [Plan and run instructions](docs/extension2.md);
+[measured results](results/ext2/README.md).
 
 ```sh
 python3 scripts/build_ext2_mixture.py --preset all --output predictions/ext2/paws-plus-all.tsv
