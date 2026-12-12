@@ -48,6 +48,6 @@ for S in dev test; do
 done
 ```
 
-Checkpoints (about 500 MB each) are not in Git. They are in the Colab account's
-Google Drive under `cis5300-ext2/checkpoints/` (`roberta-ext2-all`,
-`roberta-ext2-all-matched`, `roberta-ext2-heldout`), with a copy of these files.
+Checkpoints (about 500 MB each) are not in Git. They are in the team Drive
+folder under `cis5300-m3/cis5300-ext2/checkpoints/` (`roberta-ext2-all`,
+`roberta-ext2-all-matched`, `roberta-ext2-heldout`), next to a copy of these files.
