@@ -1,0 +1,45 @@
+{
+  "name": "ext2-all-rule",
+  "split": "test",
+  "rule": "label 0 when any listed flag fires",
+  "flags": [
+    "number",
+    "year",
+    "negation",
+    "modality"
+  ],
+  "artifacts": [
+    {
+      "dataset": "paws-test",
+      "source": "ext2-all-paws-test.tsv",
+      "source_sha256": "10c43319a9768fb9d6f068d7791d4edd4847e504735fa2bd61f4a635e8e8f3d1",
+      "predictions": "ext2-all-rule-paws-test.tsv",
+      "predictions_sha256": "fee7a873818e2e30bf01d295526687ae51dd800fc882ad95df39e7ced07a1aaa",
+      "changed_to_0": 35
+    },
+    {
+      "dataset": "facts-test",
+      "source": "ext2-all-facts-test.tsv",
+      "source_sha256": "53bd2ef99fcea44d9df8814c040a0fcc566870d5daf009ec14f4982fcc4b4840",
+      "predictions": "ext2-all-rule-facts-test.tsv",
+      "predictions_sha256": "53bd2ef99fcea44d9df8814c040a0fcc566870d5daf009ec14f4982fcc4b4840",
+      "changed_to_0": 0
+    },
+    {
+      "dataset": "facts-challenge",
+      "source": "ext2-all-facts-challenge.tsv",
+      "source_sha256": "a357c01a2b45cfee18de8c7bf08a8488e1c994459f7fab566e28c458d5ae7f76",
+      "predictions": "ext2-all-rule-facts-challenge.tsv",
+      "predictions_sha256": "a357c01a2b45cfee18de8c7bf08a8488e1c994459f7fab566e28c458d5ae7f76",
+      "changed_to_0": 0
+    },
+    {
+      "dataset": "sentence-smith-chatgpt",
+      "source": "ext2-all-sentence-smith-chatgpt.tsv",
+      "source_sha256": "6e66eea9c28fa005e30b9c2c53ae6cdef9ead4bbabeb177433afbca0eda6d09f",
+      "predictions": "ext2-all-rule-sentence-smith-chatgpt.tsv",
+      "predictions_sha256": "5d1a788df180759a1a42300740f1c0b86b10f352c0c126493b4f63aa8afeb016",
+      "changed_to_0": 3314
+    }
+  ]
+}

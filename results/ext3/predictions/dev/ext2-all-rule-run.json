@@ -1,0 +1,29 @@
+{
+  "name": "ext2-all-rule",
+  "split": "dev",
+  "rule": "label 0 when any listed flag fires",
+  "flags": [
+    "number",
+    "year",
+    "negation",
+    "modality"
+  ],
+  "artifacts": [
+    {
+      "dataset": "paws-dev",
+      "source": "ext2-all-paws-dev.tsv",
+      "source_sha256": "b678057ba4bd48b27224f2a7303dfba1eeff829da83dcf5e48fa801003d69158",
+      "predictions": "ext2-all-rule-paws-dev.tsv",
+      "predictions_sha256": "a8295ed7dc443ca0f6608bf970ae15220d5239f7a19388a613b189f4eef6cdcc",
+      "changed_to_0": 43
+    },
+    {
+      "dataset": "facts-dev",
+      "source": "ext2-all-facts-dev.tsv",
+      "source_sha256": "81237e79c8da6fb53ff256476520c03317a82b50482a50e971af14d9295f0987",
+      "predictions": "ext2-all-rule-facts-dev.tsv",
+      "predictions_sha256": "ecdee6bbdbc066e48e0a2c538115249458ab14c91787405fbcb72b2b4a39bb7b",
+      "changed_to_0": 1
+    }
+  ]
+}

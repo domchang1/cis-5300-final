@@ -1,0 +1,107 @@
+{
+  "utc_time": "2026-12-13T00:59:21.125623+00:00",
+  "name": "ext3-heldout-typed",
+  "split": "test",
+  "predict_script": "fact-model.py",
+  "checkpoint": {
+    "path": "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout-typed",
+    "config_sha256": "df6e83349706265837deb52b505c6d1487b2979905292d901aea59af5aa3915c",
+    "weights_sha256": {
+      "fact_head.safetensors": "7f9f0012b3bb8ddc8ad08c51a12b0b88fa99a904c91dd5c4602d1738cbff7f51",
+      "model.safetensors": "0219a284a3d0f56b5cf3f40fd74e5647abada5fa4e7a4936c769e091452a7ce2"
+    }
+  },
+  "batch_size": 16,
+  "max_length": 128,
+  "fp16_requested": true,
+  "artifacts": [
+    {
+      "dataset": "paws-test",
+      "gold_sha256": "51fc5f45bf33e7991a0c09b38bb4ff1ee482afd170128ae5ae5d8c4ba1d250cf",
+      "predictions": "ext3-heldout-typed-paws-test.tsv",
+      "predictions_sha256": "b4f493091ee3c6c39c6fe64fbd13883e6c39725c557240a1378197d28056334a",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout-typed",
+        "--input",
+        "/work/data/paws_wiki/test.tsv",
+        "--output",
+        "/work/predictions/ext3/test/ext3-heldout-typed-paws-test.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-test",
+      "gold_sha256": "50c2cb9a60b8bc84c92eaf98eda8eab3d7da08b454d8d95c34adb29d00cbeb5a",
+      "predictions": "ext3-heldout-typed-facts-test.tsv",
+      "predictions_sha256": "3cf02d1be3825644405002be6db2a414e2b186fa286289ac2ca3d4d21915881f",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout-typed",
+        "--input",
+        "/work/data/fact_sensitive/test.tsv",
+        "--output",
+        "/work/predictions/ext3/test/ext3-heldout-typed-facts-test.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-challenge",
+      "gold_sha256": "d3ba4229d6c0d4f3452572d017e83daedb640518086d70867e3cee110541d333",
+      "predictions": "ext3-heldout-typed-facts-challenge.tsv",
+      "predictions_sha256": "c8901e09d1f117c0a3124dac6369828c3f2b74535b8cb0306cf14fa96016f4ca",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout-typed",
+        "--input",
+        "/work/data/fact_sensitive/challenge.tsv",
+        "--output",
+        "/work/predictions/ext3/test/ext3-heldout-typed-facts-challenge.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "sentence-smith-chatgpt",
+      "gold_sha256": "1afc83b4f3b126cc38c194ffee3659106cbd32409d0102a1ba71931cf838500e",
+      "predictions": "ext3-heldout-typed-sentence-smith-chatgpt.tsv",
+      "predictions_sha256": "11a91195218fe589160366f9bc8c3474d8537b38caf52980436c5fce058a085d",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout-typed",
+        "--input",
+        "/work/data/sentence_smith/chatgpt_source.tsv",
+        "--output",
+        "/work/predictions/ext3/test/ext3-heldout-typed-sentence-smith-chatgpt.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    }
+  ]
+}

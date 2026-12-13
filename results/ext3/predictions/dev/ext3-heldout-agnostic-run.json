@@ -1,0 +1,63 @@
+{
+  "utc_time": "2026-12-13T00:58:17.327209+00:00",
+  "name": "ext3-heldout-agnostic",
+  "split": "dev",
+  "predict_script": "fact-model.py",
+  "checkpoint": {
+    "path": "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout-agnostic",
+    "config_sha256": "df6e83349706265837deb52b505c6d1487b2979905292d901aea59af5aa3915c",
+    "weights_sha256": {
+      "fact_head.safetensors": "a3dc5988d0def00f637a466ab09739ebd7c510c983ac575fd441be5347416760",
+      "model.safetensors": "4f7f6fa3da4c3401a5f995d392a13ade31fd58ab284a7a1b8a3d9bbc08968769"
+    }
+  },
+  "batch_size": 16,
+  "max_length": 128,
+  "fp16_requested": true,
+  "artifacts": [
+    {
+      "dataset": "paws-dev",
+      "gold_sha256": "069c5c604db421f5d3513e932e9b1025456f1ffa7321ddb8336189bbc627bd67",
+      "predictions": "ext3-heldout-agnostic-paws-dev.tsv",
+      "predictions_sha256": "47987543a019409792b429007029d4f6fb6592379a51094da586f49e071c1bb1",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout-agnostic",
+        "--input",
+        "/work/data/paws_wiki/dev.tsv",
+        "--output",
+        "/work/predictions/ext3/dev/ext3-heldout-agnostic-paws-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-dev",
+      "gold_sha256": "72e4f99a9c496fbf61efc394ba7d5853f36a20b1adb3957c0ddcb100ae20b170",
+      "predictions": "ext3-heldout-agnostic-facts-dev.tsv",
+      "predictions_sha256": "7d39cd53eba68d35b5132a5562b8a876842fba0282e27efd5e8f5a529faae5fe",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout-agnostic",
+        "--input",
+        "/work/data/fact_sensitive/dev.tsv",
+        "--output",
+        "/work/predictions/ext3/dev/ext3-heldout-agnostic-facts-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    }
+  ]
+}

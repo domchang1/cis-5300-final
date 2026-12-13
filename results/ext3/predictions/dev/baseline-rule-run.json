@@ -1,0 +1,29 @@
+{
+  "name": "baseline-rule",
+  "split": "dev",
+  "rule": "label 0 when any listed flag fires",
+  "flags": [
+    "number",
+    "year",
+    "negation",
+    "modality"
+  ],
+  "artifacts": [
+    {
+      "dataset": "paws-dev",
+      "source": "m2-paws-dev.tsv",
+      "source_sha256": "f84c4bb8ecfb6a18bc2f6fb29fbb45a1c8234e9e3e65fcaebf9e99639a7541cc",
+      "predictions": "baseline-rule-paws-dev.tsv",
+      "predictions_sha256": "b7d947bec6479c0ff2cfc9360e9c4dce8bf923b1ffe339f374252512e2c4bb18",
+      "changed_to_0": 50
+    },
+    {
+      "dataset": "facts-dev",
+      "source": "m2-facts-dev.tsv",
+      "source_sha256": "a9415090aabb64d4ad2ac2df1514ecb55dae58afcd827f14588aff5b8933a163",
+      "predictions": "baseline-rule-facts-dev.tsv",
+      "predictions_sha256": "672e5dcbbb39b4c3f04682e1194e5f39cf26dddc28017731fbdbc7bd10776258",
+      "changed_to_0": 208
+    }
+  ]
+}

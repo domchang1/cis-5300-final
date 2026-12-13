@@ -1,0 +1,63 @@
+{
+  "utc_time": "2026-12-13T00:58:02.039154+00:00",
+  "name": "ext3-heldout",
+  "split": "dev",
+  "predict_script": "fact-model.py",
+  "checkpoint": {
+    "path": "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout",
+    "config_sha256": "df6e83349706265837deb52b505c6d1487b2979905292d901aea59af5aa3915c",
+    "weights_sha256": {
+      "fact_head.safetensors": "2a513090f8b9002dc50748ac85fef54aa8903706f4c1fa9cc1f6fbf2b33ef7b1",
+      "model.safetensors": "6d4066501c1c99ea49069a80be353ffbbc9c02589f2be513e4740bce89f698de"
+    }
+  },
+  "batch_size": 16,
+  "max_length": 128,
+  "fp16_requested": true,
+  "artifacts": [
+    {
+      "dataset": "paws-dev",
+      "gold_sha256": "069c5c604db421f5d3513e932e9b1025456f1ffa7321ddb8336189bbc627bd67",
+      "predictions": "ext3-heldout-paws-dev.tsv",
+      "predictions_sha256": "9f6d0b034146507aea2697686c903f895034da5097d647fe281398d11e098b99",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout",
+        "--input",
+        "/work/data/paws_wiki/dev.tsv",
+        "--output",
+        "/work/predictions/ext3/dev/ext3-heldout-paws-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-dev",
+      "gold_sha256": "72e4f99a9c496fbf61efc394ba7d5853f36a20b1adb3957c0ddcb100ae20b170",
+      "predictions": "ext3-heldout-facts-dev.tsv",
+      "predictions_sha256": "6eff0169d2ce8908b647a8918d051c0a094dcccd070a3eb55c04ca1d919ccffa",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-heldout",
+        "--input",
+        "/work/data/fact_sensitive/dev.tsv",
+        "--output",
+        "/work/predictions/ext3/dev/ext3-heldout-facts-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    }
+  ]
+}
