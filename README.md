@@ -76,3 +76,18 @@ bash scripts/run_ext2.sh all        # on a GPU: build, train, predict, compare
 A blind review sheet for the 56 synthetic review pairs is in
 [data/fact_sensitive/human_review/](data/fact_sensitive/human_review/README.md);
 score it with `python3 scripts/score_review.py`.
+
+## Extension 3: explicit fact-comparison features
+
+Extensions 1 and 2 changed only the training data, and the model still accepted
+edit types it had not been trained on. Extension 3 changes the model: it compares
+numbers, years, negation, modality and names across the two sentences, aligns
+their tokens (after Peng et al., 2022), and feeds those signals to the classifier
+as features. [Plan and run instructions](docs/extension3.md);
+[measured results](results/ext3/README.md).
+
+```sh
+bash scripts/run_ext3.sh rules      # CPU: flag report and the no-training rule on saved predictions
+bash scripts/run_ext3.sh heldout    # on a GPU: build, train, predict, compare
+modal run scripts/modal_ext3.py     # or: all five training runs in parallel on Modal
+```

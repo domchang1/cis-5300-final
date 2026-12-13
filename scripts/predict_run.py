@@ -34,6 +34,8 @@ def main():
     parser.add_argument("--max-length", type=int, default=128)
     parser.add_argument("--fp16", action="store_true")
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--predict-script", type=Path, default=ROOT / "strong-baseline.py",
+                        help="script whose 'predict' command loads the checkpoint (fact-model.py for Extension 3)")
     args = parser.parse_args()
     if not args.name.replace("-", "").replace("_", "").isalnum():
         parser.error("--name may contain only letters, digits, '-' and '_'")
@@ -47,6 +49,7 @@ def main():
             if prediction.exists() and not args.overwrite:
                 raise ValueError(f"{prediction} exists; use --overwrite to replace it")
             command = prediction_command(args.model_dir.resolve(), gold, prediction, args)
+            command[1] = str(args.predict_script.resolve())
             print(f"Predicting {args.name}: {dataset}", flush=True)
             subprocess.run(command, cwd=ROOT, check=True)
             records.append({"dataset": dataset, "gold_sha256": sha256(gold),
@@ -54,6 +57,7 @@ def main():
                             "command": command})
         (output / f"{args.name}-run.json").write_text(json.dumps({
             "utc_time": datetime.now(timezone.utc).isoformat(), "name": args.name, "split": args.split,
+            "predict_script": args.predict_script.name,
             "checkpoint": checkpoint, "batch_size": args.batch_size, "max_length": args.max_length,
             "fp16_requested": args.fp16, "artifacts": records}, indent=2) + "\n")
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
