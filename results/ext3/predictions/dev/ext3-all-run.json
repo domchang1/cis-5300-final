@@ -1,0 +1,63 @@
+{
+  "utc_time": "2026-12-13T00:58:51.433750+00:00",
+  "name": "ext3-all",
+  "split": "dev",
+  "predict_script": "fact-model.py",
+  "checkpoint": {
+    "path": "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-all",
+    "config_sha256": "df6e83349706265837deb52b505c6d1487b2979905292d901aea59af5aa3915c",
+    "weights_sha256": {
+      "fact_head.safetensors": "c041ee9147c2875aeedac1f93a59c8e4d528d316f93d0c2c0bc4be261f8dfcf1",
+      "model.safetensors": "01da48ab4aff8619167d583b8f754ee62b35f22e4e3214889cc2bd0232ecf007"
+    }
+  },
+  "batch_size": 16,
+  "max_length": 128,
+  "fp16_requested": true,
+  "artifacts": [
+    {
+      "dataset": "paws-dev",
+      "gold_sha256": "069c5c604db421f5d3513e932e9b1025456f1ffa7321ddb8336189bbc627bd67",
+      "predictions": "ext3-all-paws-dev.tsv",
+      "predictions_sha256": "1b50c7f965b74269e5fa2a7105cc959e02459f0709285ee05855692dd8f41ea2",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-all",
+        "--input",
+        "/work/data/paws_wiki/dev.tsv",
+        "--output",
+        "/work/predictions/ext3/dev/ext3-all-paws-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-dev",
+      "gold_sha256": "72e4f99a9c496fbf61efc394ba7d5853f36a20b1adb3957c0ddcb100ae20b170",
+      "predictions": "ext3-all-facts-dev.tsv",
+      "predictions_sha256": "81237e79c8da6fb53ff256476520c03317a82b50482a50e971af14d9295f0987",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-all",
+        "--input",
+        "/work/data/fact_sensitive/dev.tsv",
+        "--output",
+        "/work/predictions/ext3/dev/ext3-all-facts-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "utc_time": "2026-12-11T23:53:41.485401+00:00",
+  "name": "ext2-all-matched",
+  "split": "dev",
+  "checkpoint": {
+    "path": "/content/checkpoints/roberta-ext2-all-matched",
+    "config_sha256": "49315e024146dedde350d3e59ee8e0f685136b83b8c9ee3e7064434d02685627",
+    "weights_sha256": {
+      "model.safetensors": "edda38c7f6777a2fd6c58155c1059319a42c517dfa16d35bcdbbe1b80f4e8534"
+    }
+  },
+  "batch_size": 16,
+  "max_length": 128,
+  "fp16_requested": true,
+  "artifacts": [
+    {
+      "dataset": "paws-dev",
+      "gold_sha256": "069c5c604db421f5d3513e932e9b1025456f1ffa7321ddb8336189bbc627bd67",
+      "predictions": "ext2-all-matched-paws-dev.tsv",
+      "predictions_sha256": "2130798a633014f2f4aea7999befcb3c72602acbb85cdf9abda804179040dea4",
+      "command": [
+        "/usr/bin/python3",
+        "/content/repo/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/checkpoints/roberta-ext2-all-matched",
+        "--input",
+        "/content/repo/data/paws_wiki/dev.tsv",
+        "--output",
+        "/content/repo/predictions/ext2/dev/ext2-all-matched-paws-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-dev",
+      "gold_sha256": "72e4f99a9c496fbf61efc394ba7d5853f36a20b1adb3957c0ddcb100ae20b170",
+      "predictions": "ext2-all-matched-facts-dev.tsv",
+      "predictions_sha256": "cb949a944b4f5162a27d7e3599fedc78d650a6990f6e8425796f46215c6ba25b",
+      "command": [
+        "/usr/bin/python3",
+        "/content/repo/strong-baseline.py",
+        "predict",
+        "--model-dir",
+        "/content/checkpoints/roberta-ext2-all-matched",
+        "--input",
+        "/content/repo/data/fact_sensitive/dev.tsv",
+        "--output",
+        "/content/repo/predictions/ext2/dev/ext2-all-matched-facts-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    }
+  ]
+}

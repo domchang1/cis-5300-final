@@ -1,0 +1,29 @@
+{
+  "name": "ext2-heldout-rule",
+  "split": "dev",
+  "rule": "label 0 when any listed flag fires",
+  "flags": [
+    "number",
+    "year",
+    "negation",
+    "modality"
+  ],
+  "artifacts": [
+    {
+      "dataset": "paws-dev",
+      "source": "ext2-heldout-paws-dev.tsv",
+      "source_sha256": "c530c2b55cd9726800d81b8cb580252ad6a076f22870d81c7c3897e408caa550",
+      "predictions": "ext2-heldout-rule-paws-dev.tsv",
+      "predictions_sha256": "e9f18a8aaa8b14900b70f0366eb8cbc786c331fe5a3ea9c332ec9ec940b4c2bd",
+      "changed_to_0": 50
+    },
+    {
+      "dataset": "facts-dev",
+      "source": "ext2-heldout-facts-dev.tsv",
+      "source_sha256": "3b5b98183cab1c790c3336cd0a94ce2e7e0a058173ebd6de88cf16c30c71b93a",
+      "predictions": "ext2-heldout-rule-facts-dev.tsv",
+      "predictions_sha256": "ecdee6bbdbc066e48e0a2c538115249458ab14c91787405fbcb72b2b4a39bb7b",
+      "changed_to_0": 169
+    }
+  ]
+}

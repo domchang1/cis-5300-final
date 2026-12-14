@@ -1,0 +1,63 @@
+{
+  "utc_time": "2026-12-13T00:57:00.667484+00:00",
+  "name": "ext3-paws",
+  "split": "dev",
+  "predict_script": "fact-model.py",
+  "checkpoint": {
+    "path": "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-paws",
+    "config_sha256": "df6e83349706265837deb52b505c6d1487b2979905292d901aea59af5aa3915c",
+    "weights_sha256": {
+      "fact_head.safetensors": "b71af2ab68a04c89fea00ad92f6ebb2c1d99eb337f09fcd30e6725c8b4d919eb",
+      "model.safetensors": "068e06e9bbf18fb0427fdc70a95b1db17b7754b222d051b62b43d577fde88349"
+    }
+  },
+  "batch_size": 16,
+  "max_length": 128,
+  "fp16_requested": true,
+  "artifacts": [
+    {
+      "dataset": "paws-dev",
+      "gold_sha256": "069c5c604db421f5d3513e932e9b1025456f1ffa7321ddb8336189bbc627bd67",
+      "predictions": "ext3-paws-paws-dev.tsv",
+      "predictions_sha256": "7398606e8a102437c43ab1f8af7b6e4849873bad9c0751a465e922461c65d018",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-paws",
+        "--input",
+        "/work/data/paws_wiki/dev.tsv",
+        "--output",
+        "/work/predictions/ext3/dev/ext3-paws-paws-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    },
+    {
+      "dataset": "facts-dev",
+      "gold_sha256": "72e4f99a9c496fbf61efc394ba7d5853f36a20b1adb3957c0ddcb100ae20b170",
+      "predictions": "ext3-paws-facts-dev.tsv",
+      "predictions_sha256": "75d31bf28b3acba0d8b06a46ccec0c2e908aa49f09e46a0b221fc6e840ee9434",
+      "command": [
+        "/usr/local/bin/python3",
+        "/work/fact-model.py",
+        "predict",
+        "--model-dir",
+        "/__modal/volumes/vo-OZMWGpp2UQ5qA7WV3miopg/checkpoints/roberta-ext3-paws",
+        "--input",
+        "/work/data/fact_sensitive/dev.tsv",
+        "--output",
+        "/work/predictions/ext3/dev/ext3-paws-facts-dev.tsv",
+        "--batch-size",
+        "16",
+        "--max-length",
+        "128",
+        "--fp16"
+      ]
+    }
+  ]
+}

@@ -59,3 +59,35 @@ training logs, development and test predictions, score tables, and run
 provenance. The compared PAWS-only baseline was retrained for M3; it is not
 the original M2 checkpoint. Model checkpoints remain outside Git, and the
 synthetic review queue still lacks independent human annotation.
+
+## Extension 2: edit-type coverage
+
+Extension 1 fixed negation and antonym edits only; date, number and modality
+edits are still accepted as paraphrases almost every time. Extension 2 trains
+with all seven synthetic edit types, with a size-matched variant and a
+held-out-type variant. [Plan and run instructions](docs/extension2.md);
+[measured results](results/ext2/README.md).
+
+```sh
+python3 scripts/build_ext2_mixture.py --preset all --output predictions/ext2/paws-plus-all.tsv
+bash scripts/run_ext2.sh all        # on a GPU: build, train, predict, compare
+```
+
+A blind review sheet for the 56 synthetic review pairs is in
+[data/fact_sensitive/human_review/](data/fact_sensitive/human_review/README.md);
+score it with `python3 scripts/score_review.py`.
+
+## Extension 3: explicit fact-comparison features
+
+Extensions 1 and 2 changed only the training data, and the model still accepted
+edit types it had not been trained on. Extension 3 changes the model: it compares
+numbers, years, negation, modality and names across the two sentences, aligns
+their tokens (after Peng et al., 2022), and feeds those signals to the classifier
+as features. [Plan and run instructions](docs/extension3.md);
+[measured results](results/ext3/README.md).
+
+```sh
+bash scripts/run_ext3.sh rules      # CPU: flag report and the no-training rule on saved predictions
+bash scripts/run_ext3.sh heldout    # on a GPU: build, train, predict, compare
+modal run scripts/modal_ext3.py     # or: all five training runs in parallel on Modal
+```

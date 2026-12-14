@@ -1,0 +1,45 @@
+{
+  "name": "baseline-rule",
+  "split": "test",
+  "rule": "label 0 when any listed flag fires",
+  "flags": [
+    "number",
+    "year",
+    "negation",
+    "modality"
+  ],
+  "artifacts": [
+    {
+      "dataset": "paws-test",
+      "source": "m2-paws-test.tsv",
+      "source_sha256": "a6719adee232ba9eebe75c23a16c1665cfc23886032cf0ae24d00f98ff71705c",
+      "predictions": "baseline-rule-paws-test.tsv",
+      "predictions_sha256": "3094eff783b1f88cd87bc05d5428d3abd4d1f19fda95801e7707f86bc880f9b0",
+      "changed_to_0": 36
+    },
+    {
+      "dataset": "facts-test",
+      "source": "m2-facts-test.tsv",
+      "source_sha256": "09a43e26b02a75fd21005d34e793a0e52ec84e77e60e3deb08e6d07740c6a4ec",
+      "predictions": "baseline-rule-facts-test.tsv",
+      "predictions_sha256": "018e21bc774e9da81377070e3222dcb5aadfec669887b4c9213df0699bae7a5e",
+      "changed_to_0": 208
+    },
+    {
+      "dataset": "facts-challenge",
+      "source": "m2-facts-challenge.tsv",
+      "source_sha256": "0f1b94bb3e4b237dedb4d62b074771a19c0d6fd2581376e30161ca9833416db3",
+      "predictions": "baseline-rule-facts-challenge.tsv",
+      "predictions_sha256": "d7ff46c009b230e25a86b37a18ffb29e19a92fd0658ba0d26f65900ef71b71f5",
+      "changed_to_0": 352
+    },
+    {
+      "dataset": "sentence-smith-chatgpt",
+      "source": "m2-sentence-smith-chatgpt.tsv",
+      "source_sha256": "e814005ea7493c0415bf6e5db9c3394d549e9a90f5b815fac6bf23962c7d9b4f",
+      "predictions": "baseline-rule-sentence-smith-chatgpt.tsv",
+      "predictions_sha256": "b55ff2f1619ac0361604c873a2790171428fb17a2cb6026b2d4db0e4ba6cd6cb",
+      "changed_to_0": 4707
+    }
+  ]
+}

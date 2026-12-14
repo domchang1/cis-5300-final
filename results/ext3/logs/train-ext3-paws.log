@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8374.75it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: FacebookAI/roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+features=typed,agnostic,align train_pairs=49401 device=cuda learning_rate=2e-05 head_learning_rate=2e-05
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00, 21.69it/s]Fetching 8 files:  75%|███████▌  | 6/8 [00:00<00:00, 21.45it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 13.93it/s]
+epoch=1 dev_accuracy=0.9313 dev_f1=0.9251
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.52s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.52s/it]
+epoch=2 dev_accuracy=0.9424 dev_f1=0.9351
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+epoch=3 dev_accuracy=0.9439 dev_f1=0.9380
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.54s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.54s/it]
+best_dev_accuracy=0.9439 checkpoint=/vol/checkpoints/roberta-ext3-paws
