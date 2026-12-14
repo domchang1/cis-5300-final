@@ -16,14 +16,14 @@ does not certify their labels. See the synthetic data card and review queue.
 changing files:
 
 ```sh
-python scripts/prepare_m3_data.py --verify-only
+python code/scripts/prepare_m3_data.py --verify-only
 ```
 
 If the reviewed source rows change, rebuild and commit the updated source,
 mixture, and manifest together:
 
 ```sh
-python scripts/prepare_m3_data.py
+python code/scripts/prepare_m3_data.py
 ```
 
 The file is a deterministic combination of data already in this repository and

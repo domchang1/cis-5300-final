@@ -1,0 +1,604 @@
+{
+  "status": "passed",
+  "prediction_files": 84,
+  "rows": 518336,
+  "checks": [
+    "ID and label coverage",
+    "original/copied gold equality",
+    "accuracy and F1",
+    "per-edit accuracy",
+    "archived prediction and gold hashes",
+    "all rule outputs replayed"
+  ],
+  "scope": "Archived outputs only; no checkpoint inference, retraining, or independent semantic annotation.",
+  "files": [
+    {
+      "run": "majority",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/simple/dev/majority-paws-dev.tsv",
+      "sha256": "bc2ee853a4871353a1f372f5719b634437a85fad76e8b92dc4005abebdcfafe7"
+    },
+    {
+      "run": "baseline",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/m3/predictions/m3-dev/m2-paws-dev.tsv",
+      "sha256": "f84c4bb8ecfb6a18bc2f6fb29fbb45a1c8234e9e3e65fcaebf9e99639a7541cc"
+    },
+    {
+      "run": "ext1",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/m3/predictions/m3-dev/m3-paws-dev.tsv",
+      "sha256": "806897d2c6621600a22c8eccd22e4b2084d68740441a0f2c299cd0b0308258e2"
+    },
+    {
+      "run": "ext2-all",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext2/predictions/dev/ext2-all-paws-dev.tsv",
+      "sha256": "b678057ba4bd48b27224f2a7303dfba1eeff829da83dcf5e48fa801003d69158"
+    },
+    {
+      "run": "ext2-all-matched",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext2/predictions/dev/ext2-all-matched-paws-dev.tsv",
+      "sha256": "2130798a633014f2f4aea7999befcb3c72602acbb85cdf9abda804179040dea4"
+    },
+    {
+      "run": "ext2-heldout",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext2/predictions/dev/ext2-heldout-paws-dev.tsv",
+      "sha256": "c530c2b55cd9726800d81b8cb580252ad6a076f22870d81c7c3897e408caa550"
+    },
+    {
+      "run": "ext3-all",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext3/predictions/dev/ext3-all-paws-dev.tsv",
+      "sha256": "1b50c7f965b74269e5fa2a7105cc959e02459f0709285ee05855692dd8f41ea2"
+    },
+    {
+      "run": "ext3-heldout",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext3/predictions/dev/ext3-heldout-paws-dev.tsv",
+      "sha256": "9f6d0b034146507aea2697686c903f895034da5097d647fe281398d11e098b99"
+    },
+    {
+      "run": "ext3-heldout-agnostic",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext3/predictions/dev/ext3-heldout-agnostic-paws-dev.tsv",
+      "sha256": "47987543a019409792b429007029d4f6fb6592379a51094da586f49e071c1bb1"
+    },
+    {
+      "run": "ext3-heldout-typed",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext3/predictions/dev/ext3-heldout-typed-paws-dev.tsv",
+      "sha256": "470ea2faa1ce5831e219f0a1c4bf9fbefdcaed391dd03e254b9b6db8c6aa5414"
+    },
+    {
+      "run": "ext3-paws",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext3/predictions/dev/ext3-paws-paws-dev.tsv",
+      "sha256": "7398606e8a102437c43ab1f8af7b6e4849873bad9c0751a465e922461c65d018"
+    },
+    {
+      "run": "baseline-rule",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext3/predictions/dev/baseline-rule-paws-dev.tsv",
+      "sha256": "b7d947bec6479c0ff2cfc9360e9c4dce8bf923b1ffe339f374252512e2c4bb18"
+    },
+    {
+      "run": "ext2-heldout-rule",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext3/predictions/dev/ext2-heldout-rule-paws-dev.tsv",
+      "sha256": "e9f18a8aaa8b14900b70f0366eb8cbc786c331fe5a3ea9c332ec9ec940b4c2bd"
+    },
+    {
+      "run": "ext2-all-rule",
+      "dataset": "paws-dev",
+      "n": 8000,
+      "path": "output/ext3/predictions/dev/ext2-all-rule-paws-dev.tsv",
+      "sha256": "a8295ed7dc443ca0f6608bf970ae15220d5239f7a19388a613b189f4eef6cdcc"
+    },
+    {
+      "run": "majority",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/simple/dev/majority-facts-dev.tsv",
+      "sha256": "500479368e7fa151282652b53a80f2752ece65a9b1354b30834d83cd32515ed2"
+    },
+    {
+      "run": "baseline",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/m3/predictions/m3-dev/m2-facts-dev.tsv",
+      "sha256": "a9415090aabb64d4ad2ac2df1514ecb55dae58afcd827f14588aff5b8933a163"
+    },
+    {
+      "run": "ext1",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/m3/predictions/m3-dev/m3-facts-dev.tsv",
+      "sha256": "438ce4b6df702ee479d7a120c9830c39b559505c99ccf0dc4b78e7ab310e113e"
+    },
+    {
+      "run": "ext2-all",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext2/predictions/dev/ext2-all-facts-dev.tsv",
+      "sha256": "81237e79c8da6fb53ff256476520c03317a82b50482a50e971af14d9295f0987"
+    },
+    {
+      "run": "ext2-all-matched",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext2/predictions/dev/ext2-all-matched-facts-dev.tsv",
+      "sha256": "cb949a944b4f5162a27d7e3599fedc78d650a6990f6e8425796f46215c6ba25b"
+    },
+    {
+      "run": "ext2-heldout",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext2/predictions/dev/ext2-heldout-facts-dev.tsv",
+      "sha256": "3b5b98183cab1c790c3336cd0a94ce2e7e0a058173ebd6de88cf16c30c71b93a"
+    },
+    {
+      "run": "ext3-all",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext3/predictions/dev/ext3-all-facts-dev.tsv",
+      "sha256": "81237e79c8da6fb53ff256476520c03317a82b50482a50e971af14d9295f0987"
+    },
+    {
+      "run": "ext3-heldout",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext3/predictions/dev/ext3-heldout-facts-dev.tsv",
+      "sha256": "6eff0169d2ce8908b647a8918d051c0a094dcccd070a3eb55c04ca1d919ccffa"
+    },
+    {
+      "run": "ext3-heldout-agnostic",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext3/predictions/dev/ext3-heldout-agnostic-facts-dev.tsv",
+      "sha256": "7d39cd53eba68d35b5132a5562b8a876842fba0282e27efd5e8f5a529faae5fe"
+    },
+    {
+      "run": "ext3-heldout-typed",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext3/predictions/dev/ext3-heldout-typed-facts-dev.tsv",
+      "sha256": "d6b20fba365e2e89d09925f2bb348e4493f2ffb339e91470aed5edbf4fa6adfa"
+    },
+    {
+      "run": "ext3-paws",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext3/predictions/dev/ext3-paws-facts-dev.tsv",
+      "sha256": "75d31bf28b3acba0d8b06a46ccec0c2e908aa49f09e46a0b221fc6e840ee9434"
+    },
+    {
+      "run": "baseline-rule",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext3/predictions/dev/baseline-rule-facts-dev.tsv",
+      "sha256": "672e5dcbbb39b4c3f04682e1194e5f39cf26dddc28017731fbdbc7bd10776258"
+    },
+    {
+      "run": "ext2-heldout-rule",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext3/predictions/dev/ext2-heldout-rule-facts-dev.tsv",
+      "sha256": "ecdee6bbdbc066e48e0a2c538115249458ab14c91787405fbcb72b2b4a39bb7b"
+    },
+    {
+      "run": "ext2-all-rule",
+      "dataset": "facts-dev",
+      "n": 840,
+      "path": "output/ext3/predictions/dev/ext2-all-rule-facts-dev.tsv",
+      "sha256": "ecdee6bbdbc066e48e0a2c538115249458ab14c91787405fbcb72b2b4a39bb7b"
+    },
+    {
+      "run": "majority",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/simple/test/majority-paws-test.tsv",
+      "sha256": "bc2ee853a4871353a1f372f5719b634437a85fad76e8b92dc4005abebdcfafe7"
+    },
+    {
+      "run": "baseline",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/m3/predictions/m3-test/m2-paws-test.tsv",
+      "sha256": "a6719adee232ba9eebe75c23a16c1665cfc23886032cf0ae24d00f98ff71705c"
+    },
+    {
+      "run": "ext1",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/m3/predictions/m3-test/m3-paws-test.tsv",
+      "sha256": "8864dce49a9f84fd695fd66369ccf39c59e6963b58f3a308c7ceae16e87c764e"
+    },
+    {
+      "run": "ext2-all",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext2/predictions/test/ext2-all-paws-test.tsv",
+      "sha256": "10c43319a9768fb9d6f068d7791d4edd4847e504735fa2bd61f4a635e8e8f3d1"
+    },
+    {
+      "run": "ext2-all-matched",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext2/predictions/test/ext2-all-matched-paws-test.tsv",
+      "sha256": "89ffaa5b8d5bb9b99b57fe3b9dca706243becd9fa648d244ae683aaf3b309582"
+    },
+    {
+      "run": "ext2-heldout",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext2/predictions/test/ext2-heldout-paws-test.tsv",
+      "sha256": "11da8ab1af7aec906564a8cba398832ad584233d4e08791f287f9e95c36e1072"
+    },
+    {
+      "run": "ext3-all",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext3/predictions/test/ext3-all-paws-test.tsv",
+      "sha256": "d80519898ba57457681913fb5d2014478247757566b7bba6c654a298dde84619"
+    },
+    {
+      "run": "ext3-heldout",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext3/predictions/test/ext3-heldout-paws-test.tsv",
+      "sha256": "768cc82d43469eb4c874973586b88834cf572c3be8d250626036fd3be495cbfc"
+    },
+    {
+      "run": "ext3-heldout-agnostic",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext3/predictions/test/ext3-heldout-agnostic-paws-test.tsv",
+      "sha256": "7904ac016219df3448c3a78ebbfe07a20f5655ffb207991762ffdc139d1c1bc1"
+    },
+    {
+      "run": "ext3-heldout-typed",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext3/predictions/test/ext3-heldout-typed-paws-test.tsv",
+      "sha256": "b4f493091ee3c6c39c6fe64fbd13883e6c39725c557240a1378197d28056334a"
+    },
+    {
+      "run": "ext3-paws",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext3/predictions/test/ext3-paws-paws-test.tsv",
+      "sha256": "de999d24beb9a6983dd62cadd54485b7efb86091537975001fa37dd9bdefe77f"
+    },
+    {
+      "run": "baseline-rule",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext3/predictions/test/baseline-rule-paws-test.tsv",
+      "sha256": "3094eff783b1f88cd87bc05d5428d3abd4d1f19fda95801e7707f86bc880f9b0"
+    },
+    {
+      "run": "ext2-heldout-rule",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext3/predictions/test/ext2-heldout-rule-paws-test.tsv",
+      "sha256": "8aeeeee9cc7cb46830ab140ea30febd52780daa61d0665b88504fbd3b7e2df25"
+    },
+    {
+      "run": "ext2-all-rule",
+      "dataset": "paws-test",
+      "n": 8000,
+      "path": "output/ext3/predictions/test/ext2-all-rule-paws-test.tsv",
+      "sha256": "fee7a873818e2e30bf01d295526687ae51dd800fc882ad95df39e7ced07a1aaa"
+    },
+    {
+      "run": "majority",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/simple/test/majority-facts-test.tsv",
+      "sha256": "c372db56975adb8b940ae38acedf9510b7741a2e27b3fccda75ef317298bbaf2"
+    },
+    {
+      "run": "baseline",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/m3/predictions/m3-test/m2-facts-test.tsv",
+      "sha256": "09a43e26b02a75fd21005d34e793a0e52ec84e77e60e3deb08e6d07740c6a4ec"
+    },
+    {
+      "run": "ext1",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/m3/predictions/m3-test/m3-facts-test.tsv",
+      "sha256": "4e8772f00fd8dfbb2f537fb986e7500df9f169b7c54b5d145773a599c28321a6"
+    },
+    {
+      "run": "ext2-all",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext2/predictions/test/ext2-all-facts-test.tsv",
+      "sha256": "53bd2ef99fcea44d9df8814c040a0fcc566870d5daf009ec14f4982fcc4b4840"
+    },
+    {
+      "run": "ext2-all-matched",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext2/predictions/test/ext2-all-matched-facts-test.tsv",
+      "sha256": "c87ed48ce38afeeb8d213a14a7d49f699f272ef33f4753ff17468e18cd401f34"
+    },
+    {
+      "run": "ext2-heldout",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext2/predictions/test/ext2-heldout-facts-test.tsv",
+      "sha256": "4da3028dc3ba0e7c6ee98a9ab5dc55dd93f900a24816064c729543d02cd929e4"
+    },
+    {
+      "run": "ext3-all",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext3/predictions/test/ext3-all-facts-test.tsv",
+      "sha256": "bf82506b8550281857686c4afd11636b607f3b6a7c5b5f45f822a30b9742ce40"
+    },
+    {
+      "run": "ext3-heldout",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext3/predictions/test/ext3-heldout-facts-test.tsv",
+      "sha256": "46cbf47b20f2bc587f64d42eec44adbc2f4a8b3553ad9b65eb934ed976d66320"
+    },
+    {
+      "run": "ext3-heldout-agnostic",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext3/predictions/test/ext3-heldout-agnostic-facts-test.tsv",
+      "sha256": "bb5268543eed3a9b082e347c998c5769682170542a0ff5ec42ba8999c56f3811"
+    },
+    {
+      "run": "ext3-heldout-typed",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext3/predictions/test/ext3-heldout-typed-facts-test.tsv",
+      "sha256": "3cf02d1be3825644405002be6db2a414e2b186fa286289ac2ca3d4d21915881f"
+    },
+    {
+      "run": "ext3-paws",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext3/predictions/test/ext3-paws-facts-test.tsv",
+      "sha256": "a9ddee1ce4b0f0551e4f437c0b0b900c1819f14e1892e39bf5b39346602a2e19"
+    },
+    {
+      "run": "baseline-rule",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext3/predictions/test/baseline-rule-facts-test.tsv",
+      "sha256": "018e21bc774e9da81377070e3222dcb5aadfec669887b4c9213df0699bae7a5e"
+    },
+    {
+      "run": "ext2-heldout-rule",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext3/predictions/test/ext2-heldout-rule-facts-test.tsv",
+      "sha256": "53bd2ef99fcea44d9df8814c040a0fcc566870d5daf009ec14f4982fcc4b4840"
+    },
+    {
+      "run": "ext2-all-rule",
+      "dataset": "facts-test",
+      "n": 840,
+      "path": "output/ext3/predictions/test/ext2-all-rule-facts-test.tsv",
+      "sha256": "53bd2ef99fcea44d9df8814c040a0fcc566870d5daf009ec14f4982fcc4b4840"
+    },
+    {
+      "run": "majority",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/simple/test/majority-facts-challenge.tsv",
+      "sha256": "34aecb056f6a01458496f17d1949e29cb4705a768b5188771d3edc80b799b3db"
+    },
+    {
+      "run": "baseline",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/m3/predictions/m3-test/m2-facts-challenge.tsv",
+      "sha256": "0f1b94bb3e4b237dedb4d62b074771a19c0d6fd2581376e30161ca9833416db3"
+    },
+    {
+      "run": "ext1",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/m3/predictions/m3-test/m3-facts-challenge.tsv",
+      "sha256": "520b883132d4eb7c478024914a919f7c65c86120d32d25373317009138d2df8b"
+    },
+    {
+      "run": "ext2-all",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext2/predictions/test/ext2-all-facts-challenge.tsv",
+      "sha256": "a357c01a2b45cfee18de8c7bf08a8488e1c994459f7fab566e28c458d5ae7f76"
+    },
+    {
+      "run": "ext2-all-matched",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext2/predictions/test/ext2-all-matched-facts-challenge.tsv",
+      "sha256": "91f47db8cd6cc1860d789dadea782d6946c4e871b7655bdb5ba1ea0f4a0290a5"
+    },
+    {
+      "run": "ext2-heldout",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext2/predictions/test/ext2-heldout-facts-challenge.tsv",
+      "sha256": "822d08e166e1df52e4941b2892e65e98f7d2e562c5cf3a945ab0cfddc8b1c74e"
+    },
+    {
+      "run": "ext3-all",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext3/predictions/test/ext3-all-facts-challenge.tsv",
+      "sha256": "150baf729c858e243a630ec0cdb6c57b0b4816f8ad74f44a9fc71615bccd0092"
+    },
+    {
+      "run": "ext3-heldout",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext3/predictions/test/ext3-heldout-facts-challenge.tsv",
+      "sha256": "682718db7e84ff382517f476cb876b6e4f9ed12a80255cad0cb167bb000955d6"
+    },
+    {
+      "run": "ext3-heldout-agnostic",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext3/predictions/test/ext3-heldout-agnostic-facts-challenge.tsv",
+      "sha256": "e16f45e21c08d730eabecdbc5c26f26dccbb41e7a5ef4eea8e50b91cd4f2e56d"
+    },
+    {
+      "run": "ext3-heldout-typed",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext3/predictions/test/ext3-heldout-typed-facts-challenge.tsv",
+      "sha256": "c8901e09d1f117c0a3124dac6369828c3f2b74535b8cb0306cf14fa96016f4ca"
+    },
+    {
+      "run": "ext3-paws",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext3/predictions/test/ext3-paws-facts-challenge.tsv",
+      "sha256": "11315c9a275aa732f2db7fb934dfba5a401b0c3ad1ec0d9ba66abfb95d53dad3"
+    },
+    {
+      "run": "baseline-rule",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext3/predictions/test/baseline-rule-facts-challenge.tsv",
+      "sha256": "d7ff46c009b230e25a86b37a18ffb29e19a92fd0658ba0d26f65900ef71b71f5"
+    },
+    {
+      "run": "ext2-heldout-rule",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext3/predictions/test/ext2-heldout-rule-facts-challenge.tsv",
+      "sha256": "971ae4bab3c3768843fad0cefa7445c3d5c33426ed15555620f172512372128c"
+    },
+    {
+      "run": "ext2-all-rule",
+      "dataset": "facts-challenge",
+      "n": 1400,
+      "path": "output/ext3/predictions/test/ext2-all-rule-facts-challenge.tsv",
+      "sha256": "a357c01a2b45cfee18de8c7bf08a8488e1c994459f7fab566e28c458d5ae7f76"
+    },
+    {
+      "run": "majority",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/simple/test/majority-sentence-smith-chatgpt.tsv",
+      "sha256": "5ab102692135ff2d9e47ff793a503f483f962856a31557e30dc6707808c89ed0"
+    },
+    {
+      "run": "baseline",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/m3/predictions/m3-test/m2-sentence-smith-chatgpt.tsv",
+      "sha256": "e814005ea7493c0415bf6e5db9c3394d549e9a90f5b815fac6bf23962c7d9b4f"
+    },
+    {
+      "run": "ext1",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/m3/predictions/m3-test/m3-sentence-smith-chatgpt.tsv",
+      "sha256": "3c23f57c4e72515f034266cb502d03e391071a8c20ca3ccc52dfd31952938456"
+    },
+    {
+      "run": "ext2-all",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext2/predictions/test/ext2-all-sentence-smith-chatgpt.tsv",
+      "sha256": "6e66eea9c28fa005e30b9c2c53ae6cdef9ead4bbabeb177433afbca0eda6d09f"
+    },
+    {
+      "run": "ext2-all-matched",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext2/predictions/test/ext2-all-matched-sentence-smith-chatgpt.tsv",
+      "sha256": "8a88ce3cbd374da0f1e886e9edb4e630d18e3cd87e14bd364f2b3cdcfb72e22e"
+    },
+    {
+      "run": "ext2-heldout",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext2/predictions/test/ext2-heldout-sentence-smith-chatgpt.tsv",
+      "sha256": "d6c87ffa16a4ee18a3b33bb918015104161a88015c320b722a57031b2cafd8f8"
+    },
+    {
+      "run": "ext3-all",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext3/predictions/test/ext3-all-sentence-smith-chatgpt.tsv",
+      "sha256": "7c1d52c8722d7348e47ead09feafb3015f1af452beac178b634411a2b0a2eca6"
+    },
+    {
+      "run": "ext3-heldout",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext3/predictions/test/ext3-heldout-sentence-smith-chatgpt.tsv",
+      "sha256": "b1619e037321e113560e4b86777d3f05a9ae133dc8cce260e2fb3b0e989faa33"
+    },
+    {
+      "run": "ext3-heldout-agnostic",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext3/predictions/test/ext3-heldout-agnostic-sentence-smith-chatgpt.tsv",
+      "sha256": "58843180e5b15b36c80ece668ddecc936fa3eec5b899469203b7234fa06c5096"
+    },
+    {
+      "run": "ext3-heldout-typed",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext3/predictions/test/ext3-heldout-typed-sentence-smith-chatgpt.tsv",
+      "sha256": "11a91195218fe589160366f9bc8c3474d8537b38caf52980436c5fce058a085d"
+    },
+    {
+      "run": "ext3-paws",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext3/predictions/test/ext3-paws-sentence-smith-chatgpt.tsv",
+      "sha256": "a48ba732b569281951c09523fe9d09c7414b967106143926f0d61f75e189e7f1"
+    },
+    {
+      "run": "baseline-rule",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext3/predictions/test/baseline-rule-sentence-smith-chatgpt.tsv",
+      "sha256": "b55ff2f1619ac0361604c873a2790171428fb17a2cb6026b2d4db0e4ba6cd6cb"
+    },
+    {
+      "run": "ext2-heldout-rule",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext3/predictions/test/ext2-heldout-rule-sentence-smith-chatgpt.tsv",
+      "sha256": "0106cb9e8db6b7db5a2ba0d7d6f0c9ae637b6bab8fe731f9e721dec29550f152"
+    },
+    {
+      "run": "ext2-all-rule",
+      "dataset": "sentence-smith-chatgpt",
+      "n": 17944,
+      "path": "output/ext3/predictions/test/ext2-all-rule-sentence-smith-chatgpt.tsv",
+      "sha256": "5d1a788df180759a1a42300740f1c0b86b10f352c0c126493b4f63aa8afeb016"
+    }
+  ]
+}

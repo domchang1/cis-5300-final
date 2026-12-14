@@ -8,7 +8,7 @@ completed answers.
 |---|---|
 | `review_sheet.csv` | The reviewer fills it in. Pairs are shuffled; it shows no labels or edit types. |
 | `review_key.tsv` | The scoring script. **Reviewers: do not open it.** (`../review_queue.tsv` also shows the labels.) |
-| `review_results.tsv` | Written by `scripts/score_review.py` after review. |
+| `review_results.tsv` | Written by `code/scripts/score_review.py` after review. |
 
 ## Instructions for the reviewer
 
@@ -32,17 +32,17 @@ Keep the file as CSV when you save it.
 ## Score the review
 
 ```sh
-python scripts/score_review.py
+python code/scripts/score_review.py
 ```
 
 It prints label agreement (overall, Cohen's kappa, by edit type) and lists every
 disagreement, non-fluent pair, and meaning-changing pair that isn't a single
-fact edit. Fix systematic problems in `scripts/build_fact_sensitive.py`, rebuild
+fact edit. Fix systematic problems in `code/scripts/build_fact_sensitive.py`, rebuild
 and re-verify the mixture; don't edit generated TSVs by hand.
 
 To rebuild the blank sheet (it refuses to overwrite a sheet with answers unless
 given `--force`):
 
 ```sh
-python scripts/make_review_sheet.py
+python code/scripts/make_review_sheet.py
 ```

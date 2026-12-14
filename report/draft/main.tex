@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hyperref]{acl2020}
+\usepackage{times,latexsym,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,listings}
+\renewcommand{\UrlFont}{\ttfamily\small}
+\aclfinalcopy
+\setlength\titlebox{5.4cm}
+\newcommand{\tbd}[1]{\par\smallskip\noindent{\color{red!70!black}\textbf{[TBD: #1]}}\par\smallskip}
+\newcommand{\na}{\textcolor{red!70!black}{TBD}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single}
+\title{Fact-Sensitive Paraphrase Detection:\\Controlled Augmentation and Explicit Comparison}
+\author{Divya Karnani \quad Sharvi Baisiwala \quad Pedro \quad Dominic\\
+  CIS 5300 Final Project\\
+  \textcolor{red!70!black}{Draft: confirm full author names, order, and affiliations}}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\begin{abstract}
+Paraphrase detectors must accept rewordings while rejecting factual changes. We evaluate a PAWS-trained RoBERTa-base classifier using controlled edits and Sentence Smith. Targeted augmentation raises Sentence Smith accuracy from 52.22\% to 60.66\%; broader edit coverage reaches 61.83\% and nearly solves our synthetic challenge. Explicit comparison features improve held-out modality detection but fail to improve Sentence Smith overall. A separate mismatch veto reaches 70.89\% accuracy and 0.6479 $F_1$, while reducing valid-paraphrase acceptance to 74.08\% and slightly lowering PAWS accuracy. These single-run results show that synthetic coverage and surface comparison help specific distinctions without establishing general factual robustness.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Changing one word can change who acted, when an event occurred, or whether it happened. A useful paraphrase detector must notice those changes while accepting larger changes in wording. For example, turning an acquisition sentence into passive voice preserves its meaning, but replacing its year changes the claim (Figure~\ref{fig:task}). The task matters for duplicate detection, retrieval, and comparisons of generated text, where a fluent, highly similar sentence may still convey a different fact. Our project examines this distinction through binary sentence-pair classification.
+
+High word overlap makes this problem difficult. PAWS introduced adversarial pairs with shared vocabulary but different meanings, including reversed relations \citep{zhang2019paws}. Training on PAWS addresses a weakness of ordinary paraphrase data, but success on that benchmark does not establish sensitivity to every kind of factual change. In our experiments, a PAWS-trained classifier performs well on PAWS while accepting many Sentence Smith negation and antonym edits. This gap motivates evaluation by the kind of meaning change, alongside an overall score.
+
+Formally, an input is two English sentences $(s_1,s_2)$, and the output is $\hat y\in\{0,1\}$. Our intended strict label is
+\begin{equation}
+ y=1 \iff (s_1\models s_2)\land(s_2\models s_1),
+\end{equation}
+where $\models$ denotes semantic entailment under a shared interpretation. Label 0 includes both contradiction and failure of entailment in either direction. We compare the claims expressed by sentences; we do not retrieve evidence to determine whether those claims are true in the world. Existing benchmark labels remain their supplied gold labels, whose conventions may differ from our intended definition.
+
+We selected this task to study whether supervised models learn semantic distinctions beyond lexical similarity. It connects sentence representations, contextual encoding, semantic roles, negation scope, and generalization across datasets. We study two intervention families across three experiment series: targeted augmentation, broader augmentation with coverage controls, and explicit sentence-comparison features with a separate rule-based diagnostic. The first two keep the classifier and objective fixed; the third changes the model or its inference rule. Controlled examples make the intended changes inspectable, although their restricted language limits what success can establish. We ask whether each intervention improves rejection without sacrificing valid-paraphrase acceptance. Our contribution is an empirical diagnosis of these tradeoffs, including negative results; the evidence does not establish a new state of the art.
+
+\begin{figure}[t]
+\small
+\fbox{\parbox{0.93\columnwidth}{
+\textbf{Anchor:} The company acquired the startup for \$2 million in 2024.\par\smallskip
+\textbf{Label 1:} In 2024, the startup was acquired by the company for \$2 million.\par\smallskip
+\textbf{Label 0, role swap:} The startup acquired the company for \$2 million in 2024.\par\smallskip
+\textbf{Label 0, date:} The company acquired the startup for \$2 million in 2025.\par\smallskip
+\textbf{Label 0, event status:} The company agreed to acquire the startup for \$2 million in 2024.
+}}
+\caption{Illustrative examples from the proposal, not measured test items. A valid rewrite preserves the expressed claim. A role, date, or event-status change breaks mutual entailment despite high overlap. The implemented synthetic modality edit specifically contrasts an assertion with possibility.}
+\label{fig:task}
+\end{figure}
+
+\section{Literature review}
+\label{sec:lit}
+\paragraph{PAWS.} \citet{zhang2019paws} construct high-overlap paraphrases and non-paraphrases using word swapping and back translation, followed by human judgments. Their full resource contains 108,463 labeled pairs across sources. Models trained on earlier data score below 40\% on PAWS, while including PAWS training examples raises reported performance to about 85\%. This motivates our training foundation: use the standard PAWS-Wiki labeled-final splits to reduce the incentive to equate overlap with equivalence. Those historical results are contextual evidence, not a directly matched RoBERTa reproduction target.
+
+\paragraph{Phrase alignment.} \citet{peng2022structure} represent sentences as predicate--argument spans and align span representations from sentence encoders. The alignment decomposes a sentence-level comparison into interpretable local matches. On PAWS-Wiki, SimCSE negative-class recall rises from 0.27\% to 52.28\% with alignment, showing that an apparently reasonable similarity score can hide failure on non-paraphrases. This motivates our third experiment, which adds token-comparison statistics to a cross-encoder. Our implementation uses greedy token matches without semantic-role spans or one-to-one assignment, so it is an adaptation of the comparison idea rather than a reproduction of their method.
+
+\paragraph{Sentence Smith.} \citet{li2025smith} parse sentences into semantic graphs, apply controlled manipulations, generate text, and filter outputs using entailment checks. Their edits cover negation, role swaps, underspecification, antonyms, and hypernyms. The resulting triplets compare an anchor, valid paraphrase, and foil. For example, their GPTP results give sentence-t5-large triplet accuracy of 0.8197 and AUC of 0.7862. These measures differ from our flattened binary-pair accuracy. We use the released ChatGPT-source data for external diagnostics and adopt the principle of controlled edits, but our template generator does not reproduce their AMR/NLI pipeline or inherit their human-validation evidence.
+
+\paragraph{PARAPHRASUS.} \citet{michail2025paraphrasus} evaluate paraphrase detection through Classify!, Minimize!, and Maximize! challenges spanning ten datasets. A PAWS-trained XLM-R model has 27.5\% average error, compared with 20.9\% for their simplest Llama3 instruction prompt; stricter prompts change the balance of accepted and rejected pairs. This supports reporting rejection together with valid-paraphrase acceptance. We collected the benchmark as a potential broader evaluation resource, but the completed M3 experiment did not evaluate it. The project is not a submission to a shared task. Resource: \url{https://github.com/impresso/paraphrasus}.
+
+\paragraph{RoBERTa.} \citet{liu2019roberta} show that pretraining data, duration, and optimization choices substantially affect BERT-style models, reporting strong results on GLUE, RACE, and SQuAD. Their released encoder provides our model starting point. We fine-tune RoBERTa-base for binary sentence-pair classification rather than pretraining a model or reproducing their full benchmark suite. This separates our pretrained architecture from the datasets used to train and test our detector.
+
+\section{Experimental design}
+\label{sec:design}
+\subsection{Data and construction}
+PAWS-Wiki is the human-labeled training foundation \citep{zhang2019paws}. Table~\ref{tab:data} gives exact pair and label counts. Sentence Smith's 17,944-row ChatGPT-source view contains 6,488 distinct positive pairs and 11,456 negative pairs after flattening its released triplets; shared positives are deduplicated. It is evaluation-only. We exclude the PAWS-source view from the reported external check because it overlaps PAWS development data.
+
+Our deterministic template generator constructs 9,800 unique pairs from 700 fictional event seeds. Each seed specifies an actor, patient, predicate, exact date, exact duration, negation, and possibility. Seven negatives change negation, antonym direction, roles, duration, year, entity, or possibility. Each has a matched positive rendered from the unchanged event. Positive rewrites vary voice, phrase order, date notation, and numeric notation. Table~\ref{tab:examples} shows an actual matched control. Appendix~\ref{app:generation} gives code from the generator.
+
+The main synthetic split is 80/10/10 by seed; an additional challenge split holds out names, three predicate contrasts, and two sentence frames from synthetic training. All variants remain together, and name pools are disjoint. Normalized exact sentence checks found no overlap with the supplied PAWS, Sentence Smith, or PARAPHRASUS files. These checks do not establish semantic independence or absence from pretraining. The challenge predicates may occur in PAWS. All synthetic pairs fit the 128-token limit, with maximum paired length 78. Structural validation passed; independent semantic annotation and the 56-pair review queue remain pending. No NLI filtering was performed on our generated data.
+
+Extension 1 uses only the 1,920-row targeted subset: 480 negation negatives, 480 antonym negatives, and 960 matched positives. Combined with PAWS, this gives 51,321 training rows. The added subset is label-balanced; the full mixture is not. Extension 2 compares all seven edit types, a nearly count-matched all-type subset, and a four-type mixture that holds out date, number, and modality negatives (Appendix Table~\ref{tab:mixtures}). Extension 3 reuses the all-type and four-type mixtures. Sentence Smith informed our interventions and is a reused external diagnostic rather than an untouched final test.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Resource / split & Pairs & Label 1 & Label 0\\
+\midrule
+PAWS train & 49,401 & 21,829 & 27,572\\
+PAWS dev & 8,000 & 3,539 & 4,461\\
+PAWS test & 8,000 & 3,536 & 4,464\\
+\midrule
+Synthetic train & 6,720 & 3,360 & 3,360\\
+Synthetic dev & 840 & 420 & 420\\
+Synthetic test & 840 & 420 & 420\\
+Synthetic challenge & 1,400 & 700 & 700\\
+Targeted train subset & 1,920 & 960 & 960\\
+\midrule
+Sentence Smith check & 17,944 & 6,488 & 11,456\\
+\bottomrule
+\end{tabular}
+\caption{Counts are sentence pairs, not individual sentences. Synthetic train/dev/test/challenge use 480/60/60/100 seeds. The targeted subset is already included in synthetic train and must not be counted again. Sentence Smith counts describe the local binary evaluation view, not its original triplet count.}
+\label{tab:data}
+\end{table}
+
+\begin{table}[t]
+\small
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Anchor & For exactly thirty-three minutes on 24 June 2021, Ivan Gale was discouraged by Priya Bell.\\
+\midrule
+Positive (1) & Ivan Gale was discouraged by Priya Bell on June 24, 2021 for a period of exactly 33 minutes.\\
+Negative (0) & It is not the case that Ivan Gale was discouraged by Priya Bell on June 24, 2021 for a period of exactly 33 minutes.\\
+\bottomrule
+\end{tabularx}
+\caption{Actual synthetic-test negation control group. The positive preserves the event record; the negative toggles proposition negation. The target rendering style is matched, so surface rewording alone cannot separate these labels. Negative pair ID: \texttt{64ac8adfba4c86d705f7}.}
+\label{tab:examples}
+\end{table}
+
+\subsection{Metrics and simple baseline}
+Accuracy is the fraction of correctly predicted labels. Positive-class $F_1$ balances precision and recall of accepted paraphrases:
+\begin{align}
+ \mathrm{Acc} &= \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}[\hat y_i=y_i],\\
+ F_1 &= \frac{2TP}{2TP+FP+FN}.
+\end{align}
+Here $TP$, $FP$, and $FN$ refer to label 1; $F_1=0$ when there are no positive predictions and positives exist. Accuracy is used in PAWS, and GLUE reports accuracy and $F_1$ for MRPC and QQP \citep{zhang2019paws,wang2018glue}. We also report accuracy within each edit category: rejection for all-negative categories and acceptance for positives. The scoring script matches pair IDs and checks label validity and coverage.
+
+The majority baseline learns label 0 from PAWS train and predicts it everywhere. It obtains 55.80\% PAWS-test accuracy and $F_1=0$. It reaches 50\% accuracy on each balanced synthetic split and 63.84\% on Sentence Smith, also with $F_1=0$. Thus Sentence Smith accuracy alone can reward rejecting every pair.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+System & PAWS dev & PAWS test & Synthetic test & Sentence Smith\\
+\midrule
+Majority (label 0) & 55.76 / 0.0000 & 55.80 / 0.0000 & 50.00 / 0.0000 & 63.84 / 0.0000\\
+PAWS-only & 94.41 / 0.9383 & 93.60 / 0.9293 & 62.14 / 0.7254 & 52.22 / 0.5785\\
+E1: targeted & 94.36 / 0.9379 & 93.85 / 0.9318 & 72.38 / 0.7836 & 60.66 / 0.6131\\
+E2: all edits & 94.60 / 0.9394 & 94.12 / 0.9339 & 100.00 / 1.0000 & 61.83 / 0.6226\\
+E3: all / full features & 94.66 / 0.9408 & 94.23 / 0.9360 & 99.88 / 0.9988 & 59.67 / 0.6139\\
+E2: all + rule & 94.14 / 0.9338 & 93.74 / 0.9292 & 100.00 / 1.0000 & 70.89 / 0.6479\\
+\bottomrule
+\end{tabular}
+\caption{Main comparison: accuracy (\%) / positive-class $F_1$. E1 adds targeted data, E2 broadens edit coverage, and E3 changes the feature pathway using E2 data. The rule is a separate inference-only veto. The last row has the highest observed Sentence Smith $F_1$ among archived configurations; it was not preselected on a clean external development set. See the appendix for all runs, challenge scores, and development results.}
+\label{tab:results}
+\end{table*}
+
+\section{Experimental results}
+\label{sec:results}
+\subsection{Published-model baseline and Extension 1}
+Our strong baseline jointly encodes both sentences with RoBERTa-base \citep{liu2019roberta} and predicts the higher-probability class. We minimize cross-entropy:
+\begin{equation}
+\mathcal{L}_{\mathrm{CE}}=-\frac{1}{N}\sum_i\log p_\theta(y_i\mid s_{1i},s_{2i}).
+\end{equation}
+This adapts a published pretrained model rather than reproducing PAWS's original architecture or Sentence Smith's embedding protocol. Their historical results are not matched reproduction targets. All trained comparisons start independently from pretrained RoBERTa-base, train for three epochs, and select checkpoints using PAWS development accuracy (Appendix~\ref{app:training}).
+
+Extension 1 adds 1,920 negation, antonym, and matched positive pairs to address weak rejection. Against the matched PAWS-only retraining, Sentence Smith accuracy rises 8.43 percentage points and $F_1$ rises from 0.5785 to 0.6131, but valid-paraphrase acceptance falls from 90.66\% to 86.21\%. Synthetic-test accuracy rises 10.24 points; date, number, and modality rejection remain zero. Table~\ref{tab:results} gives the main comparison.
+
+\subsection{Extension 2: edit coverage controls}
+We retain the model and objective while broadening the added data. All-type augmentation reaches 100\% synthetic-test and 99.86\% challenge accuracy, but Sentence Smith reaches only 61.83\%. A nearly count-matched all-type subset reaches 99.14\% challenge and 61.89\% Sentence Smith accuracy. Thus increased coverage, rather than simply more examples, explains much of the synthetic improvement in these runs. Holding out date, number, and modality negatives yields only 0\%, 0\%, and 2\% challenge rejection respectively: the learned distinctions transfer poorly to unseen edit types.
+
+\subsection{Extension 3: explicit comparison}
+We add text-derived fact-mismatch flags and token-alignment statistics to the classifier (Appendix~\ref{app:features}). On the held-out mixture, full features raise modality rejection from 2\% to 59\%; agnostic flags plus alignment reach 97\%. Date and number rejection remain 0--3\%. This is partial transfer, and the combined ablation does not isolate alignment from agnostic flags. With all-type data, features reduce Sentence Smith accuracy from 61.83\% to 59.67\%.
+
+A separate inference-only rule rejects classifier positives with number, year, negation, or modality mismatch. On the all-type classifier it reaches 70.89\% Sentence Smith accuracy and 0.6479 $F_1$, but acceptance falls from 87.08\% to 74.08\% and PAWS accuracy drops 0.39 points. It was not selected on a clean external development set. All runs and ablations appear in Appendix Tables~\ref{tab:alltest}--\ref{tab:categories}; no numerical hyperparameter sweep was performed.
+
+\subsection{Error analysis}
+We analyze the all-type classifier plus rule because it has the highest observed Sentence Smith $F_1$, without declaring a preselected final winner. It leaves 5,224 errors: 3,542 false acceptances and 1,682 false rejections. Remaining false acceptances include 1,838 antonym, 656 negation, 462 hypernym, 392 RD, and 194 RS pairs. Relative to the same classifier, the rule fixes 2,470 negatives but newly rejects 844 positives. Table~\ref{tab:errors} shows a correction, a new error, and a residual error.
+
+\section{Limitations}
+All runs use one seed; small PAWS differences do not establish repeatable gains. Extension 2's matched subset controls approximate example count but cannot isolate every lexical or seed effect. Synthetic templates, pending independent semantic review, and repeated inspection of diagnostic test results limit generalization claims. Neither test-guided model selection nor synthetic near-perfect accuracy establishes an untouched-test result.
+
+Extension 3 changes the classification head as well as its inputs, and lacks an alignment-only or size-matched zero-feature control. Hardware and package differences between archived training environments may also affect comparisons. Cue matching misses semantic scope and equivalent expressions: ``one hundred and five'' versus ``105'' can falsely trigger the number parser, and two independent negations can cancel under parity. The rule does not identify semantic roles. PARAPHRASUS and repeated-seed evaluations remain unmeasured. The final operating criterion, annotation status, and remaining submission details are explicitly listed in Appendix~\ref{app:tbd}.
+
+\section{Conclusions}
+Our experiments show that controlled augmentation improves specific weaknesses of a PAWS-trained paraphrase classifier, but coverage and factual generalization differ. Targeted examples improve negation and antonym rejection; broader coverage nearly solves our synthetic challenge while producing a much smaller external gain. A nearly count-matched control supports the value of edit diversity. Holding out edit types exposes little transfer to changed dates, quantities, or modality.
+
+Explicit comparison features provide a distinct model intervention. They improve some held-out modality cases, but do not improve external Sentence Smith performance over broader augmentation. A simple mismatch veto gives the highest observed external $F_1$ among our archived configurations, with a substantial valid-paraphrase rejection cost. This tradeoff favors reporting acceptance and rejection alongside overall accuracy.
+
+We do not establish state-of-the-art performance or a numerical gap to a directly comparable leading system: published embedding, triplet, and classifier evaluations use different protocols. Independent label review, multiple seeds, stronger semantic comparison, and fresh external evaluation would be needed to support broader robustness claims.
+
+\section*{Acknowledgements}
+We use the PAWS, Sentence Smith, and PARAPHRASUS resources, the released RoBERTa model, PyTorch, and Hugging Face Transformers.\tbd{Confirm complete credit for external code, tools and assistance; add any actual TA/mentor acknowledgements and any disclosure required by the course. Do not add discussions or contributions that did not occur.}
+
+\bibliographystyle{acl2020_natbib}
+\bibliography{references}
+\appendix
+\section{Generation code and examples}
+\label{app:generation}
+The following verbatim excerpt from \path{scripts/build_fact_sensitive.py} shows the semantic edit operations. The immutable \texttt{Event} record stores the underlying proposition. For positive pairs, the record is unchanged and only the rendering style varies. For negatives, \texttt{foil} edits the designated semantic field(s). Antonyms need not be logical complements: non-equivalence suffices for label 0. A role swap changes two fields of one relational claim.
+\lstinputlisting[language=Python]{foil.py}
+For each seed and category, the generator renders the unchanged record and its foil in the same target style. The label is determined from construction; metadata retains the seed, control group, edit, and semantic records. Only the two sentence strings are model inputs. Explicit outer phrases fix negation/possibility scope; this controlled English can differ substantially from natural news text.
+
+Regenerate to a new directory so an existing review sheet is not overwritten:
+\begin{lstlisting}
+python scripts/build_fact_sensitive.py 
+  --output-dir /tmp/fact-sensitive-regenerated
+python scripts/validate_fact_sensitive.py 
+  --data-dir data/fact_sensitive 
+  --existing-data data
+\end{lstlisting}
+Commands are wrapped for readability; join each command's argument lines when running it. Integrity checks do not replace independent semantic judgments.
+
+\section{Training and evaluation provenance}
+\label{app:training}
+The archived M3 comparison identifies source commit \texttt{44e2677}. Extension 2 results were reviewed at \texttt{e03978a}; Extension 3 at \texttt{52d8e18}. Reported values were independently recomputed from archived prediction IDs, supplied gold labels, and metric files, including per-category scores and the rule transformation. This verifies saved outputs, not retraining or independent semantic judgments.
+
+Each trained comparison starts from \texttt{FacebookAI/roberta-base}, rather than continuing the original M2 checkpoint. The common recipe is three epochs, learning rate $2\times10^{-5}$, batch size 16, maximum length 128, 6\% linear warmup then linear decay, AdamW weight decay 0.01, gradient clipping at 1, seed 42, and FP16. PAWS development accuracy selects the epoch: baseline/E1 epoch 3; E2 all epoch 2, matched/held-out epoch 3; all five E3 runs epoch 3. E2 uses Colab and E3 uses Modal NVIDIA L4 execution; exact environment versions and the original complete M3 invocation remain to be confirmed. Tables~\ref{tab:alltest} and \ref{tab:alldev} distinguish checkpoint selection from across-system comparison.
+
+The historical M2 writeup reports 93.99\% PAWS-test accuracy and 0.9324 $F_1$ from a different PAWS-only run, selecting epoch 2. Main tables consistently use the matched M3 PAWS-only retraining instead. Sentence-BERT, QQP-only training, an LLM judge, and PARAPHRASUS evaluation appeared in plans; no measured results for them are claimed here. A separate ranking-objective study remains in review notes pending the team's decision about the final experiment set.
+
+Recompute the E1 PAWS-test score from the repository root:
+\begin{lstlisting}
+python score.py data/paws_wiki/test.tsv
+  results/m3/predictions/m3-test/m3-paws-test.tsv
+  --metric both
+\end{lstlisting}
+Expected accuracy is 0.938500 and $F_1$ is approximately 0.931818. Rebuild the later comparison tables without training:
+\begin{lstlisting}
+EXT3_PREDICTIONS=results/ext3/predictions
+  bash scripts/run_ext3.sh compare
+\end{lstlisting}
+Join wrapped lines into one command. The repository scripts document mixture building, training, inference, and rule application. Reproducing inference also requires the corresponding complete model/tokenizer folder; hashes are not weights. Feature checkpoints require \path{fact-model.py}, \path{fact_head.safetensors}, and \path{fact_config.json}. Archived checkpoint locations are documented in \path{results/ext3/README.md}; final access and environment instructions still need verification.
+
+\section{Extension 3 implementation}
+\label{app:features}
+Only the two sentence strings are inputs; edit metadata and labels are not features. The five typed flags compare number multisets (digits and number words), year multisets (1000--2100), negation-cue count parity, modal-cue sets, and capitalized-name cues. The two agnostic features are the fraction of differing slots and an any-mismatch indicator.
+
+For each final-layer contextual token $h_i$ on one side, greedy alignment computes
+\begin{equation}
+g_i=1-\max_{j\in s_2}\cos(h_i,h_j).
+\end{equation}
+The mean, maximum, and mean of the three largest gaps are computed in each direction, giving six alignment features, scaled by 5. Special and padding tokens are excluded. This is joint-encoder token matching, not semantic-role labeling or a one-to-one Hungarian alignment.
+
+The full 13-dimensional vector is projected to 64 dimensions with $\tanh$, concatenated with the 768-dimensional first-token representation, and passed through a dense/$\tanh$/dropout/two-logit head. Training retains cross-entropy. Typed-only uses five features; agnostic + alignment uses eight. There is no alignment-only experiment or zero-feature head-size control.
+
+The veto uses only number, year, negation, and modality flags:
+\begin{equation}
+\hat y_{\mathrm{rule}}=\hat y_{\mathrm{model}}\,
+\mathbf{1}[\text{no mismatch in the four slots}].
+\end{equation}
+It can turn a positive prediction into a negative, never the reverse, and does not use name flags. Its synthetic success is partly expected because these cues closely match the controlled edits. The same cue union flags about 77.7\% of Sentence Smith negation negatives and 15.8\% of valid paraphrases, showing why a hard rule can both help and hurt. The rule has no learned threshold or retraining step.
+
+\section{Complete experiment tables}
+The following tables provide all archived configurations, including negative findings. They report fixed runs and feature/coverage ablations rather than a numerical learning-rate or threshold sweep. There are no repeated-seed uncertainty estimates.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Training mixture & Synthetic pairs & Total pairs & Label 1 & Label 0\\
+\midrule
+PAWS only & 0 & 49,401 & 21,829 & 27,572\\
+Targeted (E1) & 1,920 & 51,321 & 22,789 & 28,532\\
+All edits & 6,720 & 56,121 & 25,189 & 30,932\\
+Count-matched all edits & 1,918 & 51,319 & 22,788 & 28,531\\
+Held-out types & 3,840 & 53,241 & 23,749 & 29,492\\
+\bottomrule
+\end{tabular}
+\caption{Training mixtures. The count-matched control uses 137 complete seeds, hence 1,918 rather than exactly 1,920 synthetic pairs. Held-out training includes negation, antonym, role, and entity edits with matched positives; date, number, and modality negatives are excluded. Each added subset is label-balanced, while each full mixture retains PAWS label skew. E3 all and held-out inputs have the same hashes as their E2 controls.}
+\label{tab:mixtures}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+System & PAWS test & Synthetic test & Challenge & Sentence Smith\\
+\midrule
+PAWS-only & 93.60 / 0.9293 & 62.14 / 0.7254 & 62.29 / 0.7259 & 52.22 / 0.5785\\
+E1: targeted & 93.85 / 0.9318 & 72.38 / 0.7836 & 73.07 / 0.7878 & 60.66 / 0.6131\\
+E2: all edits & 94.12 / 0.9339 & 100.00 / 1.0000 & 99.86 / 0.9986 & 61.83 / 0.6226\\
+E2: count-matched & 94.04 / 0.9337 & 99.88 / 0.9988 & 99.14 / 0.9915 & 61.89 / 0.6205\\
+E2: held-out types & 93.54 / 0.9285 & 79.76 / 0.8317 & 77.93 / 0.8192 & 56.60 / 0.5978\\
+E3: all / full features & 94.23 / 0.9360 & 99.88 / 0.9988 & 99.79 / 0.9979 & 59.67 / 0.6139\\
+E3: held-out / full & 93.80 / 0.9310 & 83.10 / 0.8554 & 82.93 / 0.8542 & 57.13 / 0.5982\\
+E3: held-out / agnostic + align & 93.86 / 0.9316 & 85.48 / 0.8732 & 85.64 / 0.8745 & 55.92 / 0.5910\\
+E3: held-out / typed & 94.25 / 0.9360 & 80.36 / 0.8358 & 79.14 / 0.8274 & 56.85 / 0.6020\\
+E3: PAWS / full & 93.58 / 0.9290 & 59.76 / 0.7111 & 58.93 / 0.6950 & 48.97 / 0.5649\\
+PAWS-only + rule & 93.20 / 0.9245 & 86.90 / 0.8842 & 87.43 / 0.8882 & 68.26 / 0.6356\\
+E2: held-out + rule & 93.11 / 0.9234 & 100.00 / 1.0000 & 99.21 / 0.9922 & 70.18 / 0.6473\\
+E2: all + rule & 93.74 / 0.9292 & 100.00 / 1.0000 & 99.86 / 0.9986 & 70.89 / 0.6479\\
+\bottomrule
+\end{tabular}
+\caption{All archived test comparisons: accuracy (\%) / positive-class $F_1$. Every row uses identical evaluation pairs within a column. Full denotes typed, agnostic, and alignment features. The PAWS-only row is the matched M3 retraining, not the historical M2 checkpoint. Rule rows reuse the corresponding classifier predictions without retraining. These are single-run observations, not confidence intervals.}
+\label{tab:alltest}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+System & PAWS dev & Synthetic dev\\
+\midrule
+PAWS-only & 94.41 / 0.9383 & 62.62 / 0.7279\\
+E1: targeted & 94.36 / 0.9379 & 72.02 / 0.7814\\
+E2: all edits & 94.60 / 0.9394 & 99.88 / 0.9988\\
+E2: count-matched & 94.88 / 0.9431 & 99.76 / 0.9976\\
+E2: held-out types & 94.45 / 0.9386 & 79.88 / 0.8325\\
+E3: all / full features & 94.66 / 0.9408 & 99.88 / 0.9988\\
+E3: held-out / full & 94.55 / 0.9395 & 82.50 / 0.8511\\
+E3: held-out / agnostic + align & 94.69 / 0.9411 & 85.95 / 0.8768\\
+E3: held-out / typed & 94.67 / 0.9408 & 80.00 / 0.8333\\
+E3: PAWS / full & 94.39 / 0.9380 & 59.64 / 0.7065\\
+PAWS-only + rule & 93.99 / 0.9332 & 87.38 / 0.8879\\
+E2: held-out + rule & 94.03 / 0.9334 & 100.00 / 1.0000\\
+E2: all + rule & 94.14 / 0.9338 & 100.00 / 1.0000\\
+\bottomrule
+\end{tabular}
+\caption{Measured development accuracy (\%) / positive-class $F_1$ for every reported configuration. Each trained run selected its epoch by PAWS development accuracy. This does not establish a predeclared cross-system selection rule or an external-development tuning protocol for the veto.}
+\label{tab:alldev}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Held-out training system & Date & Number & Modality & Overall\\
+\midrule
+E2: held-out types & 0 & 0 & 2 & 77.93\\
+E3: held-out / full & 3 & 0 & 59 & 82.93\\
+E3: held-out / agnostic + align & 2 & 0 & 97 & 85.64\\
+E3: held-out / typed & 1 & 0 & 8 & 79.14\\
+\bottomrule
+\end{tabular}
+\caption{Challenge transfer accuracy (\%). Each of the three negative categories contains 100 pairs and is excluded from these synthetic training mixtures. Overall includes all 1,400 challenge pairs. Exclusion from synthetic training does not imply exclusion of these concepts from PAWS or pretraining. Agnostic + align changes two feature families together; no alignment-only control was run.}
+\label{tab:heldout}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Sentence Smith category & $N$ & PAWS-only & E1 & E2 all & E3 all & E2 all + rule\\
+\midrule
+Negation rejection & 4182 & 22.84 & 45.93 & 45.19 & 36.90 & 84.31\\
+Antonym rejection & 3478 & 21.51 & 38.44 & 38.18 & 36.63 & 47.15\\
+Hypernym rejection & 939 & 23.54 & 35.14 & 37.70 & 36.10 & 50.80\\
+RD rejection & 1100 & 23.36 & 31.36 & 39.45 & 38.18 & 64.36\\
+RS rejection & 1757 & 74.45 & 77.29 & 81.84 & 78.54 & 88.96\\
+Paraphrase acceptance & 6488 & 90.66 & 86.21 & 87.08 & 88.66 & 74.08\\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) by released Sentence Smith category. All categories except paraphrase contain negative pairs, so their accuracy is rejection rate. RD and RS retain the released role-related category codes. Acceptance of valid paraphrases is reported separately to expose over-rejection. Category sizes sum to 17,944.}
+\label{tab:categories}
+\end{table*}
+
+\section{Observed error examples}
+For the all-type classifier plus rule, 67.8\% of remaining Sentence Smith errors are false acceptances and 32.2\% are false rejections. Relative to all 5,224 errors, the negative-category counts are antonym 1,838 (35.2\%), negation 656 (12.6\%), hypernym 462 (8.8\%), RD 392 (7.5\%), and RS 194 (3.7\%). These are frequencies under released labels, not independent judgments of why the model failed. The system accepts 4,806/6,488 positives and rejects 7,914/11,456 negatives. Its PAWS loss relative to E2 all is 31 additional errors out of 8,000.
+
+\begin{table*}[t]
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.14\textwidth}XXp{0.15\textwidth}@{}}
+\toprule
+Pair / gold & Sentence 1 & Sentence 2 & E2 all $\to$ + rule\\
+\midrule
+\texttt{cha02135-2} / 0 & They have to vote in person. & They must not vote in person. & $1\to0$: corrected\\
+\addlinespace
+\texttt{cha02135-1} / 1 & They have to vote in person. & Voting must be done in person. & $1\to0$: new error\\
+\addlinespace
+\texttt{cha04861-3} / 0 & Scroll down for 3D tour . & Scroll up for a 3D tour. & $1\to1$: residual error\\
+\bottomrule
+\end{tabularx}
+\caption{Actual Sentence Smith outputs under supplied labels; source wording is preserved. The PAWS-only baseline also predicts label 1 for all three rows, so the first and second rows show a correction and a new error relative to that baseline as well. The second reveals a cue mismatch between equivalent obligation expressions; the third is a residual directional-antonym error. Category prevalence comes from the full prediction audit.}
+\label{tab:errors}
+\end{table*}
+
+\section{Draft completion checklist}
+\label{app:tbd}
+\textbf{This appendix is for authors' review and should be removed or converted before submission.} The experimental results above are populated; the following items remain unresolved rather than implicitly complete.
+\begin{enumerate}
+\item \textbf{TBD:} Confirm full author names, order, affiliations, and complete acknowledgements or required assistance disclosures.
+\item \textbf{TBD:} Confirm that the mentor agreed to the implemented extensions, as required by the course page; record actual guidance only if it occurred.
+\item \textbf{TBD:} State the team's final operating criterion and selected system. Highest observed diagnostic-test $F_1$ is not clean development selection; retain the test-reuse limitation.
+\item \textbf{TBD:} Complete independent semantic review if claiming human validation. The 56-pair review queue remains unfilled; do not claim completed NLI filtering or human annotation.
+\item \textbf{TBD:} Verify exact training package versions, full original M3 invocation, checkpoint access, and reproduction in a clean environment. No multi-seed or numerical hyperparameter sweep is claimed.
+\item \textbf{TBD:} Decide whether to include the separate ranking-objective study after reviewing its different initialization and selection settings. Its results are not merged here.
+\item \textbf{TBD:} Deliver report PDF, slides PDF, and a seven-minute recorded presentation. Assemble a separate archive with \texttt{data/}, \texttt{code/}, and \texttt{output/}, including reproduction commands, test predictions, gold labels, and scoring examples. This Overleaf source ZIP is not the final experiment archive.
+\item \textbf{TBD:} Verify the shared Drive folder's access and submit its link through Gradescope. The official page gives December 17, 2026; check Gradescope for the exact cutoff time. Recheck section lengths and remove all drafting markers before submission.
+\end{enumerate}
+\end{document}

@@ -4,3 +4,5 @@ checkpoints/
 /predictions/
 *.pyc
 .DS_Store
+/dist/
+*.zip

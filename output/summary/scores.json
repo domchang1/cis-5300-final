@@ -1,0 +1,2258 @@
+{
+  "dev": {
+    "paws-dev": {
+      "majority": {
+        "n": 8000,
+        "accuracy": 0.557625,
+        "f1": 0.0,
+        "by_edit_type": {}
+      },
+      "baseline": {
+        "n": 8000,
+        "accuracy": 0.944125,
+        "f1": 0.9383193045398096,
+        "by_edit_type": {}
+      },
+      "ext1": {
+        "n": 8000,
+        "accuracy": 0.943625,
+        "f1": 0.9378702300592369,
+        "by_edit_type": {}
+      },
+      "ext2-all": {
+        "n": 8000,
+        "accuracy": 0.946,
+        "f1": 0.9394109396914446,
+        "by_edit_type": {}
+      },
+      "ext2-all-matched": {
+        "n": 8000,
+        "accuracy": 0.94875,
+        "f1": 0.9431345353675451,
+        "by_edit_type": {}
+      },
+      "ext2-heldout": {
+        "n": 8000,
+        "accuracy": 0.9445,
+        "f1": 0.9386061946902655,
+        "by_edit_type": {}
+      },
+      "ext3-all": {
+        "n": 8000,
+        "accuracy": 0.946625,
+        "f1": 0.9408341416100873,
+        "by_edit_type": {}
+      },
+      "ext3-heldout": {
+        "n": 8000,
+        "accuracy": 0.9455,
+        "f1": 0.939511653718091,
+        "by_edit_type": {}
+      },
+      "ext3-heldout-agnostic": {
+        "n": 8000,
+        "accuracy": 0.946875,
+        "f1": 0.9410622659825267,
+        "by_edit_type": {}
+      },
+      "ext3-heldout-typed": {
+        "n": 8000,
+        "accuracy": 0.94675,
+        "f1": 0.9408168935815504,
+        "by_edit_type": {}
+      },
+      "ext3-paws": {
+        "n": 8000,
+        "accuracy": 0.943875,
+        "f1": 0.9380433282737685,
+        "by_edit_type": {}
+      },
+      "baseline-rule": {
+        "n": 8000,
+        "accuracy": 0.939875,
+        "f1": 0.933166597193275,
+        "by_edit_type": {}
+      },
+      "ext2-heldout-rule": {
+        "n": 8000,
+        "accuracy": 0.94025,
+        "f1": 0.9334447229184071,
+        "by_edit_type": {}
+      },
+      "ext2-all-rule": {
+        "n": 8000,
+        "accuracy": 0.941375,
+        "f1": 0.9338224918865529,
+        "by_edit_type": {}
+      }
+    },
+    "facts-dev": {
+      "majority": {
+        "n": 840,
+        "accuracy": 0.5,
+        "f1": 0.0,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 0.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "n": 840,
+        "accuracy": 0.6261904761904762,
+        "f1": 0.7279029462738301,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 0.7666666666666667
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 0.45
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.06666666666666667
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 0.45
+          }
+        }
+      },
+      "ext1": {
+        "n": 840,
+        "accuracy": 0.7202380952380952,
+        "f1": 0.7813953488372093,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 0.6833333333333333
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 0.4
+          }
+        }
+      },
+      "ext2-all": {
+        "n": 840,
+        "accuracy": 0.9988095238095238,
+        "f1": 0.9988109393579072,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.9833333333333333
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-all-matched": {
+        "n": 840,
+        "accuracy": 0.9976190476190476,
+        "f1": 0.997624703087886,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.9666666666666667
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-heldout": {
+        "n": 840,
+        "accuracy": 0.7988095238095239,
+        "f1": 0.8325074331020813,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.16666666666666666
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-all": {
+        "n": 840,
+        "accuracy": 0.9988095238095238,
+        "f1": 0.9988109393579072,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.9833333333333333
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout": {
+        "n": 840,
+        "accuracy": 0.825,
+        "f1": 0.851063829787234,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.55
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout-agnostic": {
+        "n": 840,
+        "accuracy": 0.8595238095238096,
+        "f1": 0.8768267223382046,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.03333333333333333
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout-typed": {
+        "n": 840,
+        "accuracy": 0.8,
+        "f1": 0.8333333333333334,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.2
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-paws": {
+        "n": 840,
+        "accuracy": 0.5964285714285714,
+        "f1": 0.7064935064935065,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 0.06666666666666667
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.05
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 0.9
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.05
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 0.9714285714285714
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 0.45
+          }
+        }
+      },
+      "baseline-rule": {
+        "n": 840,
+        "accuracy": 0.8738095238095238,
+        "f1": 0.8879492600422833,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 0.7666666666666667
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 0.45
+          }
+        }
+      },
+      "ext2-heldout-rule": {
+        "n": 840,
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-all-rule": {
+        "n": 840,
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "paws-test": {
+      "majority": {
+        "n": 8000,
+        "accuracy": 0.558,
+        "f1": 0.0,
+        "by_edit_type": {}
+      },
+      "baseline": {
+        "n": 8000,
+        "accuracy": 0.936,
+        "f1": 0.9292817679558011,
+        "by_edit_type": {}
+      },
+      "ext1": {
+        "n": 8000,
+        "accuracy": 0.9385,
+        "f1": 0.9318181818181818,
+        "by_edit_type": {}
+      },
+      "ext2-all": {
+        "n": 8000,
+        "accuracy": 0.94125,
+        "f1": 0.9338959212376934,
+        "by_edit_type": {}
+      },
+      "ext2-all-matched": {
+        "n": 8000,
+        "accuracy": 0.940375,
+        "f1": 0.9337039610840862,
+        "by_edit_type": {}
+      },
+      "ext2-heldout": {
+        "n": 8000,
+        "accuracy": 0.935375,
+        "f1": 0.928462709284627,
+        "by_edit_type": {}
+      },
+      "ext3-all": {
+        "n": 8000,
+        "accuracy": 0.94225,
+        "f1": 0.93601108033241,
+        "by_edit_type": {}
+      },
+      "ext3-heldout": {
+        "n": 8000,
+        "accuracy": 0.938,
+        "f1": 0.9309961046188091,
+        "by_edit_type": {}
+      },
+      "ext3-heldout-agnostic": {
+        "n": 8000,
+        "accuracy": 0.938625,
+        "f1": 0.9315679442508711,
+        "by_edit_type": {}
+      },
+      "ext3-heldout-typed": {
+        "n": 8000,
+        "accuracy": 0.9425,
+        "f1": 0.9359509885825675,
+        "by_edit_type": {}
+      },
+      "ext3-paws": {
+        "n": 8000,
+        "accuracy": 0.93575,
+        "f1": 0.9290447266703479,
+        "by_edit_type": {}
+      },
+      "baseline-rule": {
+        "n": 8000,
+        "accuracy": 0.932,
+        "f1": 0.9244863964464186,
+        "by_edit_type": {}
+      },
+      "ext2-heldout-rule": {
+        "n": 8000,
+        "accuracy": 0.931125,
+        "f1": 0.9233977478103712,
+        "by_edit_type": {}
+      },
+      "ext2-all-rule": {
+        "n": 8000,
+        "accuracy": 0.937375,
+        "f1": 0.9291872791519434,
+        "by_edit_type": {}
+      }
+    },
+    "facts-test": {
+      "majority": {
+        "n": 840,
+        "accuracy": 0.5,
+        "f1": 0.0,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 0.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "n": 840,
+        "accuracy": 0.6214285714285714,
+        "f1": 0.7253886010362695,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 0.6833333333333333
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 0.5
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 0.4666666666666667
+          }
+        }
+      },
+      "ext1": {
+        "n": 840,
+        "accuracy": 0.7238095238095238,
+        "f1": 0.7835820895522388,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 0.6833333333333333
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 0.45
+          }
+        }
+      },
+      "ext2-all": {
+        "n": 840,
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-all-matched": {
+        "n": 840,
+        "accuracy": 0.9988095238095238,
+        "f1": 0.9988109393579072,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.9833333333333333
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-heldout": {
+        "n": 840,
+        "accuracy": 0.7976190476190477,
+        "f1": 0.8316831683168316,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.16666666666666666
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-all": {
+        "n": 840,
+        "accuracy": 0.9988095238095238,
+        "f1": 0.9988109393579072,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.9833333333333333
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout": {
+        "n": 840,
+        "accuracy": 0.830952380952381,
+        "f1": 0.8553971486761711,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.03333333333333333
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.6
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout-agnostic": {
+        "n": 840,
+        "accuracy": 0.8547619047619047,
+        "f1": 0.8731808731808732,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.95
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout-typed": {
+        "n": 840,
+        "accuracy": 0.8035714285714286,
+        "f1": 0.835820895522388,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.25
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-paws": {
+        "n": 840,
+        "accuracy": 0.5976190476190476,
+        "f1": 0.7111111111111111,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 0.9166666666666666
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 0.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 0.9904761904761905
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 0.4666666666666667
+          }
+        }
+      },
+      "baseline-rule": {
+        "n": 840,
+        "accuracy": 0.8690476190476191,
+        "f1": 0.8842105263157894,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 0.016666666666666666
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 0.6833333333333333
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 0.4666666666666667
+          }
+        }
+      },
+      "ext2-heldout-rule": {
+        "n": 840,
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-all-rule": {
+        "n": 840,
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "by_edit_type": {
+          "antonym": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 60,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 420,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    "facts-challenge": {
+      "majority": {
+        "n": 1400,
+        "accuracy": 0.5,
+        "f1": 0.0,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 0.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "n": 1400,
+        "accuracy": 0.6228571428571429,
+        "f1": 0.7258566978193146,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 0.82
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 0.42
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.06
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 0.9985714285714286
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 0.43
+          }
+        }
+      },
+      "ext1": {
+        "n": 1400,
+        "accuracy": 0.7307142857142858,
+        "f1": 0.7878446820483962,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 0.82
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 0.41
+          }
+        }
+      },
+      "ext2-all": {
+        "n": 1400,
+        "accuracy": 0.9985714285714286,
+        "f1": 0.9985734664764622,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.98
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-all-matched": {
+        "n": 1400,
+        "accuracy": 0.9914285714285714,
+        "f1": 0.9915014164305949,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.89
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.99
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-heldout": {
+        "n": 1400,
+        "accuracy": 0.7792857142857142,
+        "f1": 0.8191925102399064,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.89
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 0.02
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-all": {
+        "n": 1400,
+        "accuracy": 0.9978571428571429,
+        "f1": 0.9978617248752673,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.99
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.98
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout": {
+        "n": 1400,
+        "accuracy": 0.8292857142857143,
+        "f1": 0.8541793776693105,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.99
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 0.03
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 0.59
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout-agnostic": {
+        "n": 1400,
+        "accuracy": 0.8564285714285714,
+        "f1": 0.8744534665833854,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 0.02
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 0.97
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-heldout-typed": {
+        "n": 1400,
+        "accuracy": 0.7914285714285715,
+        "f1": 0.8274231678486997,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.99
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 0.01
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 0.08
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext3-paws": {
+        "n": 1400,
+        "accuracy": 0.5892857142857143,
+        "f1": 0.6949602122015915,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.01
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 0.08
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 0.95
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 0.07
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 0.07
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 0.07
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 0.9357142857142857
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 0.45
+          }
+        }
+      },
+      "baseline-rule": {
+        "n": 1400,
+        "accuracy": 0.8742857142857143,
+        "f1": 0.8881829733163914,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.0
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 0.82
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 0.9985714285714286
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 0.43
+          }
+        }
+      },
+      "ext2-heldout-rule": {
+        "n": 1400,
+        "accuracy": 0.9921428571428571,
+        "f1": 0.9922041105598866,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.89
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "ext2-all-rule": {
+        "n": 1400,
+        "accuracy": 0.9985714285714286,
+        "f1": 0.9985734664764622,
+        "by_edit_type": {
+          "antonym": {
+            "n": 100,
+            "accuracy": 0.98
+          },
+          "date": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "entity": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "modality": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "negation": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "number": {
+            "n": 100,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 700,
+            "accuracy": 1.0
+          },
+          "role_swap": {
+            "n": 100,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    "sentence-smith-chatgpt": {
+      "majority": {
+        "n": 17944,
+        "accuracy": 0.6384306732055283,
+        "f1": 0.0,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 1.0
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 1.0
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 1.0
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 1.0
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.0
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "n": 17944,
+        "accuracy": 0.5222358448506464,
+        "f1": 0.5784530658405861,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.23363636363636364
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.7444507683551508
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.21506612995974697
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.23535676251331203
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.906596794081381
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.22835963653754185
+          }
+        }
+      },
+      "ext1": {
+        "n": 17944,
+        "accuracy": 0.6065537226928222,
+        "f1": 0.6130658774525923,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.31363636363636366
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.7729083665338645
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.38441633122484187
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.3514376996805112
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.8620530209617756
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.45934959349593496
+          }
+        }
+      },
+      "ext2-all": {
+        "n": 17944,
+        "accuracy": 0.6182567989300044,
+        "f1": 0.6225895316804407,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.39454545454545453
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.8184405236198065
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.3818286371477861
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.3769968051118211
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.8708384710234278
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.4519368723098996
+          }
+        }
+      },
+      "ext2-all-matched": {
+        "n": 17944,
+        "accuracy": 0.618869817209095,
+        "f1": 0.6205404205737114,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.4163636363636364
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.8127490039840638
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.3726279470960322
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.410010649627263
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.8618988902589396
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.4653275944524151
+          }
+        }
+      },
+      "ext2-heldout": {
+        "n": 17944,
+        "accuracy": 0.5660387873383861,
+        "f1": 0.5977997004286969,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.2863636363636364
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.7689243027888446
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.30879815986198966
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.29818956336528224
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.8919543773119606
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.32281205164992827
+          }
+        }
+      },
+      "ext3-all": {
+        "n": 17944,
+        "accuracy": 0.596745430227374,
+        "f1": 0.6138740661686233,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.38181818181818183
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.7854297097324986
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.3663024726854514
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.3610223642172524
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.8865598027127004
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.36896221903395504
+          }
+        }
+      },
+      "ext3-heldout": {
+        "n": 17944,
+        "accuracy": 0.5713330361123495,
+        "f1": 0.5981611116915683,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.31727272727272726
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.7916903813318156
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.32173663024726856
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.32161874334398294
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.8823982737361282
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.3266379722620756
+          }
+        }
+      },
+      "ext3-heldout-agnostic": {
+        "n": 17944,
+        "accuracy": 0.559184128399465,
+        "f1": 0.5909608025648981,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.2872727272727273
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.7808764940239044
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.30851063829787234
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.2971246006389776
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.8807028360049322
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.30607364897178385
+          }
+        }
+      },
+      "ext3-heldout-typed": {
+        "n": 17944,
+        "accuracy": 0.5685465893892109,
+        "f1": 0.6019946535060662,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.30454545454545456
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.7785998861696073
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.30017251293847036
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.3152289669861555
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.9024352651048089
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.3118125298900048
+          }
+        }
+      },
+      "ext3-paws": {
+        "n": 17944,
+        "accuracy": 0.4897458760588497,
+        "f1": 0.5649116137616422,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.19818181818181818
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.7205463858850313
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.16158711903392756
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.20766773162939298
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.9161528976572133
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.1441893830703013
+          }
+        }
+      },
+      "baseline-rule": {
+        "n": 17944,
+        "accuracy": 0.6825679893000446,
+        "f1": 0.635572616762636,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.5954545454545455
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.8622652248150257
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.3461759631972398
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.4472843450479233
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.7655672009864365
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.8338115734098518
+          }
+        }
+      },
+      "ext2-heldout-rule": {
+        "n": 17944,
+        "accuracy": 0.7017944716897013,
+        "f1": 0.6472875881616241,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.6336363636363637
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.8799089356858281
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.4307073030477286
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.4909478168264111
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.7567817509247842
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.8323768531802965
+          }
+        }
+      },
+      "ext2-all-rule": {
+        "n": 17944,
+        "accuracy": 0.7088720463664735,
+        "f1": 0.6478835265570234,
+        "by_edit_type": {
+          "RD": {
+            "n": 1100,
+            "accuracy": 0.6436363636363637
+          },
+          "RS": {
+            "n": 1757,
+            "accuracy": 0.8895845190665908
+          },
+          "antonym": {
+            "n": 3478,
+            "accuracy": 0.4715353651523864
+          },
+          "hypernym": {
+            "n": 939,
+            "accuracy": 0.5079872204472844
+          },
+          "paraphrase": {
+            "n": 6488,
+            "accuracy": 0.7407521578298397
+          },
+          "polarity_negation": {
+            "n": 4182,
+            "accuracy": 0.8431372549019608
+          }
+        }
+      }
+    }
+  }
+}

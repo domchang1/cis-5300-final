@@ -50,7 +50,7 @@ synonyms whose equivalence would need context.
 
 Ten predicate contrasts occur in primary splits (e.g. praise/criticize,
 support/oppose, encourage/discourage); three others occur only in challenge.
-The complete catalogue and generation rules are in `scripts/build_fact_sensitive.py`.
+The complete catalogue and generation rules are in `code/scripts/build_fact_sensitive.py`.
 Each type has 480/60/60/100 negatives in train/dev/test/challenge, respectively.
 Both negated and affirmative anchors and both actual and possible anchors occur.
 Changed predicates need not be logical complements: a negative means failure of
@@ -96,7 +96,7 @@ is 78 tokens. No generated factual change is lost to the current truncation limi
 The optional check script requires `tokenizers` and `huggingface_hub`:
 
 ```sh
-python scripts/check_fact_sensitive_lengths.py --report /tmp/fact-token-lengths.json
+python code/scripts/check_fact_sensitive_lengths.py --report /tmp/fact-token-lengths.json
 ```
 
 Independent human review remains pending for **all** rows. The training-only
@@ -117,17 +117,17 @@ From the repository root, using Python 3.10+ and the standard library:
 
 ```sh
 # Regenerate elsewhere first; the builder overwrites generated TSVs and the blank review sheet.
-python scripts/build_fact_sensitive.py --output-dir /tmp/fact-sensitive-regenerated
-python scripts/validate_fact_sensitive.py --data-dir data/fact_sensitive --existing-data data
+python code/scripts/build_fact_sensitive.py --output-dir /tmp/fact-sensitive-regenerated
+python code/scripts/validate_fact_sensitive.py --data-dir data/fact_sensitive --existing-data data
 python -m unittest discover -s tests -v
 
 # Keep existing PAWS/Sentence Smith/PARAPHRASUS files unchanged; build a training mixture.
-python scripts/mix_fact_sensitive.py --output predictions/paws-plus-targeted.tsv
+python code/scripts/mix_fact_sensitive.py --output predictions/paws-plus-targeted.tsv
 
 # Use your supported PyTorch/Transformers environment as for the baseline.
-python strong-baseline.py train --train predictions/paws-plus-targeted.tsv --dev data/paws_wiki/dev.tsv --output-dir checkpoints/roberta-targeted --fp16
-python strong-baseline.py predict --model-dir checkpoints/roberta-targeted --input data/fact_sensitive/test.tsv --output predictions/targeted-facts-test.tsv --fp16
-python score.py data/fact_sensitive/test.tsv predictions/targeted-facts-test.tsv --metric both --group-by edit_type
+python code/strong-baseline.py train --train predictions/paws-plus-targeted.tsv --dev data/paws_wiki/dev.tsv --output-dir checkpoints/roberta-targeted --fp16
+python code/strong-baseline.py predict --model-dir checkpoints/roberta-targeted --input data/fact_sensitive/test.tsv --output predictions/targeted-facts-test.tsv --fp16
+python code/score.py data/fact_sensitive/test.tsv predictions/targeted-facts-test.tsv --metric both --group-by edit_type
 ```
 
 For the M3 comparison, evaluate the original M2 checkpoint and the augmented
